@@ -1,0 +1,24 @@
+info:
+  name: createWarehouse
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: "{{whBaseUrl}}/warehouses"
+  body:
+    type: json
+    data: |-
+      {
+        "code": "WH-002",
+        "name":"Main Warehouse",
+        "address":"Tehran"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

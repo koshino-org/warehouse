@@ -1,0 +1,11 @@
+import { DomainError } from "../shared/errors/domain.error.js";
+
+export type Result<T, E = DomainError> =
+    | { ok: true; value: T }
+    | { ok: false; error: E };
+
+export const Ok = <T>(value: T): Result<T, never> => ({ ok: true, value });
+export const Err = <E>(error: E): Result<never, E> => ({ ok: false, error });
+
+export const isOk = <T, E>(r: Result<T, E>): r is { ok: true; value: T } => r.ok;
+export const isErr = <T, E>(r: Result<T, E>): r is { ok: false; error: E } => !r.ok;

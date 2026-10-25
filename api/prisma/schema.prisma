@@ -1,0 +1,466 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// =============================
+// ENUMS
+// =============================
+
+enum TenantStatus {
+  ACTIVE
+  TRIAL
+  SUSPENDED
+  CANCELED
+}
+
+enum TenantPlan {
+  FREE
+  PRO
+  ENTERPRISE
+}
+
+enum UserStatus {
+  ACTIVE
+  INVITED
+  DISABLED
+}
+
+enum MembershipRole {
+  OWNER
+  ADMIN
+  MANAGER
+  OPERATOR
+  VIEWER
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  REVOKED
+  EXPIRED
+}
+
+enum AuthProvider {
+  LOCAL
+  GOOGLE
+  GITHUB
+  MICROSOFT
+}
+
+enum MovementType {
+  IN
+  OUT
+  TRANSFER
+  ADJUSTMENT
+}
+
+enum MovementReason {
+  PURCHASE
+  SALE
+  RETURN
+  DAMAGE
+  LOSS
+  FOUND
+  TRANSFER
+  RECOUNT
+  MANUAL
+}
+
+enum ReferenceType {
+  NONE
+  PURCHASE_ORDER
+  SALES_ORDER
+  MANUAL
+}
+
+// =============================
+// TENANT & AUTH
+// =============================
+
+model Tenant {
+  id        String       @id @default(cuid())
+  name      String
+  slug      String       @unique
+  status    TenantStatus @default(TRIAL)
+  plan      TenantPlan   @default(FREE)
+  trialEndsAt DateTime?
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  memberships   Membership[]
+  invitations   Invitation[]
+  warehouses    Warehouse[]
+  categories    Category[]
+  units         Unit[]
+  products      Product[]
+  variants      ProductVariant[]
+  images        ProductImage[]
+  inventories   Inventory[]
+  movements     StockMovement[]
+  auditLogs     AuditLog[]
+
+  @@index([status])
+  @@map("tenants")
+}
+
+model User {
+  id             String     @id @default(cuid())
+  email          String     @unique
+  passwordHash   String?    // null اگر فقط OAuth
+  fullName       String?
+  avatarUrl      String?
+  status         UserStatus @default(ACTIVE)
+  emailVerifiedAt DateTime?
+  lastLoginAt    DateTime?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  memberships       Membership[]
+  sessions          Session[]
+  oauthAccounts     OAuthAccount[]
+  passwordResets    PasswordResetToken[]
+  emailVerifications EmailVerificationToken[]
+  invitationsSent   Invitation[]              @relation("InvitedBy")
+  stockMovements    StockMovement[]
+  auditLogs         AuditLog[]
+
+  @@index([status])
+  @@map("users")
+}
+
+model OAuthAccount {
+  id                String       @id @default(cuid())
+  userId            String
+  provider          AuthProvider
+  providerAccountId String
+  accessToken       String?      @db.Text
+  refreshToken      String?      @db.Text
+  expiresAt         DateTime?
+  scope             String?
+  tokenType         String?
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+  @@map("oauth_accounts")
+}
+
+model Session {
+  id           String    @id @default(cuid())
+  userId       String
+  refreshHash  String    @unique
+  version      Int       @default(1) 
+  userAgent    String?
+  ip           String?
+  expiresAt    DateTime
+  revokedAt    DateTime?
+  createdAt    DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("password_reset_tokens")
+}
+
+model EmailVerificationToken {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("email_verification_tokens")
+}
+
+model Membership {
+  id        String         @id @default(cuid())
+  userId    String
+  tenantId  String
+  role      MembershipRole @default(OPERATOR)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, tenantId])
+  @@index([tenantId, role])
+  @@map("memberships")
+}
+
+model Invitation {
+  id         String           @id @default(cuid())
+  tenantId   String
+  email      String
+  role       MembershipRole   @default(OPERATOR)
+  tokenHash  String           @unique
+  status     InvitationStatus @default(PENDING)
+  invitedById String
+  expiresAt  DateTime
+  acceptedAt DateTime?
+  createdAt  DateTime         @default(now())
+
+  tenant    Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  invitedBy User   @relation("InvitedBy", fields: [invitedById], references: [id], onDelete: Restrict)
+
+  @@index([tenantId, status])
+  @@index([email])
+  @@map("invitations")
+}
+
+// =============================
+// WAREHOUSE
+// =============================
+
+model Warehouse {
+  id        String    @id @default(cuid())
+  tenantId  String
+  code      String
+  name      String
+  address   String?
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  tenant      Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  locations   Location[]
+  inventories Inventory[]
+  movements   StockMovement[]
+
+  @@unique([tenantId, code])
+  @@index([tenantId, isActive])
+  @@map("warehouses")
+}
+
+model Location {
+  id          String    @id @default(cuid())
+  tenantId    String
+  warehouseId String
+  code        String
+  name        String?
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+
+  warehouse   Warehouse       @relation(fields: [warehouseId], references: [id], onDelete: Cascade)
+  inventories Inventory[]
+  movements   StockMovement[]
+
+  @@unique([warehouseId, code])
+  @@index([tenantId])
+  @@map("locations")
+}
+
+// =============================
+// CATALOG
+// =============================
+
+model Category {
+  id        String    @id @default(cuid())
+  tenantId  String
+  parentId  String?
+  name      String
+  slug      String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  tenant   Tenant     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children Category[] @relation("CategoryTree")
+  products Product[]
+
+  @@unique([tenantId, slug])
+  @@index([tenantId, parentId])
+  @@map("categories")
+}
+
+model Unit {
+  id       String @id @default(cuid())
+  tenantId String
+  name     String
+  symbol   String
+
+  tenant   Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  products Product[]
+
+  @@unique([tenantId, symbol])
+  @@map("units")
+}
+
+model Product {
+  id          String    @id @default(cuid())
+  tenantId    String
+  categoryId  String?
+  unitId      String?
+  name        String
+  slug        String
+  description String?   @db.Text
+  brand       String?
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  tenant   Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  category Category?        @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  unit     Unit?            @relation(fields: [unitId], references: [id], onDelete: SetNull)
+  variants ProductVariant[]
+  images   ProductImage[]
+
+  @@unique([tenantId, slug])
+  @@index([tenantId, isActive])
+  @@index([tenantId, categoryId])
+  @@map("products")
+}
+
+model ProductImage {
+  id        String   @id @default(cuid())
+  tenantId  String 
+  productId String
+  url       String
+  alt       String?
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+
+  tenant  Tenant  @relation(fields: [tenantId], references: [id], onDelete: Cascade) 
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([productId, position])
+  @@map("product_images")
+}
+
+model ProductVariant {
+  id         String    @id @default(cuid())
+  tenantId   String
+  productId  String
+  sku        String
+  barcode    String?
+  name       String?
+  attributes Json?
+  costPrice  Decimal?  @db.Decimal(14, 2)
+  salePrice  Decimal?  @db.Decimal(14, 2)
+  isActive   Boolean   @default(true)
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  tenant      Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  product     Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  inventories Inventory[]
+  movements   StockMovement[]
+
+  @@unique([tenantId, sku])
+  @@index([tenantId, productId, isActive])
+  @@index([tenantId, barcode])
+  @@map("product_variants")
+}
+
+// =============================
+// INVENTORY
+// =============================
+
+model Inventory {
+  id          String   @id @default(cuid())
+  tenantId    String
+  warehouseId String
+  locationId  String?
+  variantId   String
+  quantity    Int      @default(0)
+  reserved    Int      @default(0)
+  minStock    Int      @default(0)
+  maxStock    Int?
+  updatedAt   DateTime @updatedAt
+
+  tenant    Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  warehouse Warehouse      @relation(fields: [warehouseId], references: [id], onDelete: Cascade)
+  location  Location?      @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  variant   ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+
+  @@unique([warehouseId, locationId, variantId])
+  @@index([tenantId, variantId])
+  @@index([tenantId, warehouseId])
+  @@map("inventories")
+}
+
+model StockMovement {
+  id            String         @id @default(cuid())
+  tenantId      String
+  variantId     String
+  warehouseId   String
+  locationId    String?
+  type          MovementType
+  reason        MovementReason
+  quantity      Int
+  referenceType ReferenceType  @default(NONE)
+  referenceId   String?
+  transferGroup String?
+  note          String?
+  createdById   String
+  createdAt     DateTime       @default(now())
+
+  tenant    Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  variant   ProductVariant @relation(fields: [variantId], references: [id], onDelete: Restrict)
+  warehouse Warehouse      @relation(fields: [warehouseId], references: [id], onDelete: Restrict)
+  location  Location?      @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  createdBy User           @relation(fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@index([tenantId, createdAt(sort: Desc)])
+  @@index([tenantId, variantId, createdAt(sort: Desc)])
+  @@index([tenantId, warehouseId, createdAt(sort: Desc)])
+  @@index([transferGroup])
+  @@map("stock_movements")
+}
+
+// =============================
+// AUDIT
+// =============================
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  tenantId  String
+  userId    String?
+  action    String
+  entity    String
+  entityId  String?
+  before    Json?
+  after     Json?
+  ip        String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user   User?  @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, createdAt(sort: Desc)])
+  @@index([tenantId, entity, entityId])
+  @@map("audit_logs")
+}

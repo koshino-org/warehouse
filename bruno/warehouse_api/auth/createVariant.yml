@@ -1,0 +1,19 @@
+info:
+  name: createVariant
+  type: http
+  seq: 18
+
+http:
+  method: POST
+  url: "{{whBaseUrl}}/products/$PRODUCT_ID/variants"
+  body:
+    type: json
+    data: '{"sku":"TS-RED-M","name":"Duplicate"}'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,810 @@
+{
+    "common": {
+        "appName": "كوسينو",
+        "loading": "جارٍ التحميل...",
+        "save": "حفظ",
+        "cancel": "إلغاء",
+        "delete": "حذف",
+        "edit": "تعديل",
+        "create": "إنشاء",
+        "search": "بحث",
+        "close": "إغلاق",
+        "confirm": "تأكيد",
+        "back": "رجوع",
+        "next": "التالي",
+        "previous": "السابق",
+        "yes": "نعم",
+        "no": "لا",
+        "language": "اللغة",
+        "theme": "المظهر",
+        "light": "فاتح",
+        "dark": "داكن",
+        "system": "النظام",
+        "logout": "تسجيل الخروج",
+        "profile": "الملف الشخصي",
+        "settings": "الإعدادات",
+        "loggedOut": "تم تسجيل خروجك من حسابك."
+    },
+    "errors": {
+        "INVALID_CREDENTIALS": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+        "EMAIL_ALREADY_EXISTS": "هذا البريد مسجل بالفعل",
+        "EMAIL_NOT_VERIFIED": "بريدك الإلكتروني غير مؤكد. يرجى التحقق من صندوق الوارد",
+        "ACCOUNT_DISABLED": "تم تعطيل حسابك",
+        "TOKEN_EXPIRED": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مجدداً",
+        "TOKEN_INVALID": "جلسة غير صالحة. يرجى تسجيل الدخول مجدداً",
+        "UNAUTHORIZED": "يرجى تسجيل الدخول",
+        "OAUTH_EMAIL_MISMATCH": "هذا الحساب مرتبط بمستخدم آخر",
+        "TENANT_NOT_FOUND": "المؤسسة غير موجودة",
+        "TENANT_SUSPENDED": "هذه المؤسسة غير نشطة",
+        "TENANT_SLUG_TAKEN": "هذا المعرّف مستخدم بالفعل",
+        "MEMBERSHIP_REQUIRED": "قم بالتبديل إلى مؤسسة أولاً",
+        "INSUFFICIENT_ROLE": "ليس لديك صلاحية لهذا الإجراء",
+        "WAREHOUSE_NOT_FOUND": "المستودع غير موجود",
+        "LOCATION_NOT_FOUND": "الرف غير موجود",
+        "WAREHOUSE_CODE_TAKEN": "رمز المستودع مستخدم بالفعل",
+        "LOCATION_CODE_TAKEN": "رمز الرف موجود بالفعل في هذا المستودع",
+        "WAREHOUSE_HAS_INVENTORY": "لا يمكن حذف مستودع به مخزون نشط",
+        "LOCATION_HAS_INVENTORY": "لا يمكن حذف رف به مخزون نشط",
+        "VARIANT_NOT_FOUND": "صنف المنتج غير موجود",
+        "SKU_ALREADY_EXISTS": "هذا الـ SKU مستخدم بالفعل",
+        "INSUFFICIENT_STOCK": "المخزون غير كافٍ",
+        "INVALID_MOVEMENT": "عملية مخزون غير صالحة",
+        "NOT_FOUND": "المورد غير موجود",
+        "FORBIDDEN": "تم رفض الوصول",
+        "VALIDATION_ERROR": "بيانات الإدخال غير صالحة",
+        "CONFLICT": "تعارض في البيانات",
+        "RATE_LIMITED": "طلبات كثيرة جداً. انتظر قليلاً",
+        "INTERNAL_ERROR": "خطأ داخلي في الخادم. حاول مجدداً",
+        "UNKNOWN": "خطأ غير معروف",
+        "CATEGORY_SLUG_TAKEN": "تم استخدام هذا المعرّف النصي للتصنيف مسبقًا.",
+        "CATEGORY_HAS_DEPENDENCIES": "هذا التصنيف مرتبط بعناصر أخرى، ولا يمكن حذفه.",
+        "CATEGORY_NOT_FOUND": "لم يتم العثور على التصنيف.",
+        "UNIT_NOT_FOUND": "لم يتم العثور على وحدة القياس.",
+        "DUPLICATE_SKU": "تم استخدام رمز المنتج (SKU) هذا مسبقًا.",
+        "BARCODE_ALREADY_EXIST": "تم تسجيل هذا الرمز الشريطي مسبقًا.",
+        "PRODUCT_SLUG_TAKEN": "تم استخدام هذا المعرّف النصي للمنتج مسبقًا.",
+        "PRODUCT_HAS_DEPENDENCIES": "هذا المنتج مرتبط بعناصر أخرى، ولا يمكن حذفه.",
+        "PRODUCT_NOT_FOUND": "لم يتم العثور على المنتج.",
+        "VARIANT_HAS_DEPENDENCIES": "هذا النوع من المنتج مرتبط بعناصر أخرى، ولا يمكن حذفه."
+    },
+    "auth": {
+        "loginTitle": "تسجيل الدخول إلى كوسينو",
+        "loginSubtitle": "أدخل بريدك الإلكتروني وكلمة المرور للمتابعة",
+        "registerTitle": "إنشاء حساب جديد",
+        "registerSubtitle": "املأ النموذج أدناه لإنشاء حسابك",
+        "email": "البريد الإلكتروني",
+        "password": "كلمة المرور",
+        "confirmPassword": "تأكيد كلمة المرور",
+        "fullName": "الاسم الكامل (اختياري)",
+        "forgotPassword": "هل نسيت كلمة المرور؟",
+        "login": "تسجيل الدخول",
+        "loggingIn": "جارٍ تسجيل الدخول...",
+        "register": "إنشاء حساب",
+        "registering": "جارٍ إنشاء الحساب...",
+        "noAccount": "ليس لديك حساب؟",
+        "haveAccount": "مسجل بالفعل؟",
+        "registerLink": "سجّل الآن",
+        "loginLink": "تسجيل الدخول",
+        "orContinueWith": "أو المتابعة باستخدام",
+        "forgotTitle": "إعادة تعيين كلمة المرور",
+        "forgotSubtitle": "أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة التعيين",
+        "sendResetLink": "إرسال الرابط",
+        "sending": "جارٍ الإرسال...",
+        "checkEmail": "تحقق من بريدك الإلكتروني",
+        "verifyEmailTitle": "تأكيد البريد الإلكتروني",
+        "verifyEmailSent": "تم إرسال بريد التأكيد. يرجى التحقق من صندوق الوارد.",
+        "verifyEmailSuccess": "تم تأكيد بريدك الإلكتروني بنجاح.",
+        "verifyEmailFailed": "رابط التأكيد غير صالح أو منتهي الصلاحية.",
+        "resetPasswordTitle": "تعيين كلمة مرور جديدة",
+        "newPassword": "كلمة المرور الجديدة",
+        "resetPassword": "تعيين كلمة المرور",
+        "resettingPassword": "جارٍ التحديث...",
+        "passwordResetSuccess": "تم تغيير كلمة المرور بنجاح. يمكنك الآن تسجيل الدخول.",
+        "heroTitle": "أدر مخزونك بذكاء",
+        "heroDescription": "كوسينو نظام إدارة مخزون سحابي للشركات النامية — سريع وآمن وقابل للتوسع.",
+        "feature1": "إدارة مستودعات ورفوف متعددة",
+        "feature2": "منتجات بأصناف متعددة",
+        "feature3": "تقارير فورية للمخزون والقيمة",
+        "feature4": "مستخدمون متعددون بأدوار مختلفة",
+        "forgotSentHint": "إذا كان هذا البريد مسجلاً، فقد أرسلنا لك رابط إعادة التعيين",
+        "newPasswordHint": "اختر كلمة مرور قوية جديدة",
+        "verifyingEmail": "جارٍ التحقق من البريد...",
+        "verifyEmailFailedTitle": "فشل التحقق",
+        "redirectingToLogin": "جارٍ التحويل إلى تسجيل الدخول..."
+    },
+    "validation": {
+        "email": "يرجى إدخال بريد إلكتروني صالح",
+        "required": "هذا الحقل مطلوب",
+        "minLength": "الحد الأدنى {min} أحرف",
+        "passwordMin": "8 أحرف على الأقل",
+        "passwordUpper": "يجب أن يحتوي على حرف كبير",
+        "passwordLower": "يجب أن يحتوي على حرف صغير",
+        "passwordDigit": "يجب أن يحتوي على رقم",
+        "passwordMatch": "كلمتا المرور غير متطابقتين"
+    },
+    "dashboard": {
+        "title": "لوحة التحكم",
+        "greeting": "مرحباً {name}",
+        "tenantsCount": "المؤسسات",
+        "stats": {
+            "products": "المنتجات",
+            "variants": "الأصناف",
+            "warehouses": "المستودعات",
+            "categories": "الفئات",
+            "stockQuantity": "الكمية الإجمالية",
+            "inventoryValue": "قيمة المخزون",
+            "lowStock": "مخزون منخفض",
+            "outOfStock": "غير متوفر"
+        },
+        "recentMovements": "أحدث الحركات",
+        "noData": "لا توجد بيانات للعرض"
+    },
+    "nav": {
+        "dashboard": "لوحة التحكم",
+        "products": "المنتجات",
+        "inventory": "المخزون",
+        "warehouses": "المستودعات",
+        "categories": "الفئات",
+        "units": "الوحدات",
+        "reports": "التقارير",
+        "settings": "الإعدادات",
+        "movements": "سجل الحركات"
+    },
+    "onboarding": {
+        "title": "إنشاء مؤسسة",
+        "subtitle": "أنشئ مؤسستك الأولى للبدء",
+        "name": "اسم المؤسسة",
+        "slug": "المعرّف (اختياري)",
+        "slugHint": "أحرف إنجليزية صغيرة وأرقام وشرطات فقط",
+        "create": "إنشاء المؤسسة",
+        "creating": "جارٍ الإنشاء..."
+    },
+    "tenantSwitcher": {
+        "label": "المؤسسة الحالية",
+        "switch": "تغيير المؤسسة",
+        "createNew": "إنشاء مؤسسة جديدة",
+        "noTenant": "لم تتصل بأي مؤسسة بعد"
+    },
+    "warehouses": {
+        "title": "المستودعات",
+        "description": "إدارة المستودعات والرفوف",
+        "createButton": "مستودع جديد",
+        "searchPlaceholder": "بحث بالاسم أو الرمز...",
+        "empty": {
+            "title": "لا توجد مستودعات بعد",
+            "description": "أنشئ أول مستودع لتخزين المنتجات فيه"
+        },
+        "columns": {
+            "code": "الرمز",
+            "name": "الاسم",
+            "address": "العنوان",
+            "status": "الحالة",
+            "actions": ""
+        },
+        "status": {
+            "active": "نشط",
+            "inactive": "غير نشط"
+        },
+        "form": {
+            "createTitle": "مستودع جديد",
+            "editTitle": "تعديل المستودع",
+            "createDescription": "أدخل تفاصيل المستودع الجديد",
+            "editDescription": "حدّث تفاصيل المستودع",
+            "code": "رمز المستودع",
+            "codeHint": "الرمز فريد ولا يمكن تغييره",
+            "codePlaceholder": "WH-001",
+            "name": "اسم المستودع",
+            "namePlaceholder": "المستودع الرئيسي",
+            "address": "العنوان (اختياري)",
+            "addressPlaceholder": "طهران...",
+            "cancel": "إلغاء",
+            "save": "حفظ التغييرات",
+            "create": "إنشاء مستودع",
+            "saving": "جارٍ الحفظ..."
+        },
+        "confirmDelete": {
+            "title": "حذف المستودع",
+            "description": "هل أنت متأكد من حذف \"{name}\"؟ لا يمكن التراجع.",
+            "confirm": "حذف"
+        },
+        "toast": {
+            "created": "تم إنشاء المستودع",
+            "updated": "تم تحديث المستودع",
+            "deleted": "تم حذف المستودع"
+        },
+        "validation": {
+            "codeRequired": "الرمز مطلوب",
+            "codeFormat": "أحرف وأرقام و _ و - فقط",
+            "nameMin": "حرفان على الأقل"
+        },
+        "detail": {
+            "backToList": "العودة للقائمة",
+            "info": "تفاصيل المستودع",
+            "locationsTitle": "الرفوف",
+            "locationsDescription": "إدارة رفوف هذا المستودع",
+            "addLocation": "رف جديد",
+            "noLocations": "لا توجد رفوف بعد",
+            "noLocationsDescription": "أنشئ أول رف لهذا المستودع",
+            "locationCode": "رمز الرف",
+            "locationName": "اسم الرف",
+            "locationStatus": "الحالة",
+            "locationActions": ""
+        },
+        "locationForm": {
+            "createTitle": "رف جديد",
+            "editTitle": "تعديل الرف",
+            "code": "رمز الرف",
+            "codePlaceholder": "A-01",
+            "name": "اسم الرف (اختياري)",
+            "namePlaceholder": "الطابق الأول",
+            "cancel": "إلغاء",
+            "save": "حفظ",
+            "create": "إنشاء رف",
+            "saving": "جارٍ الحفظ..."
+        },
+        "confirmDeleteLocation": {
+            "title": "حذف الرف",
+            "description": "هل أنت متأكد من حذف \"{code}\"؟",
+            "confirm": "حذف"
+        },
+        "toastLocation": {
+            "created": "تم إنشاء الرف",
+            "updated": "تم تحديث الرف",
+            "deleted": "تم حذف الرف",
+            "restored": "تمت استعادة الرف المحذوف"
+        }
+    },
+    "categories": {
+        "title": "الفئات",
+        "description": "إدارة شجرة فئات المنتجات",
+        "createButton": "فئة جديدة",
+        "searchPlaceholder": "بحث...",
+        "empty": {
+            "title": "لا توجد فئات بعد",
+            "description": "أنشئ أول فئة لتنظيم منتجاتك"
+        },
+        "columns": {
+            "name": "الاسم",
+            "slug": "المعرّف",
+            "parent": "الفئة الأم",
+            "products": "المنتجات",
+            "actions": ""
+        },
+        "rootLabel": "— (رئيسية)",
+        "form": {
+            "createTitle": "فئة جديدة",
+            "editTitle": "تعديل الفئة",
+            "createDescription": "أدخل تفاصيل الفئة الجديدة",
+            "editDescription": "حدّث تفاصيل الفئة",
+            "name": "الاسم",
+            "namePlaceholder": "مثلاً: إلكترونيات",
+            "slug": "المعرّف",
+            "slugPlaceholder": "electronics",
+            "slugHint": "أحرف إنجليزية صغيرة وأرقام وشرطات فقط",
+            "parent": "الفئة الأم (اختياري)",
+            "parentPlaceholder": "— (رئيسية)",
+            "cancel": "إلغاء",
+            "save": "حفظ التغييرات",
+            "create": "إنشاء",
+            "saving": "جارٍ الحفظ..."
+        },
+        "confirmDelete": {
+            "title": "حذف الفئة",
+            "description": "هل أنت متأكد من حذف \"{name}\"؟",
+            "confirm": "حذف",
+            "cancel": "إلغاء"
+        },
+        "toast": {
+            "created": "تم إنشاء الفئة",
+            "updated": "تم تحديث الفئة",
+            "deleted": "تم حذف الفئة",
+            "cannotDeleteHasDeps": "هذه الفئة تحتوي على فئات فرعية أو منتجات ولا يمكن حذفها"
+        },
+        "validation": {
+            "nameMin": "حرفان على الأقل",
+            "slugFormat": "أحرف صغيرة وأرقام وشرطات فقط",
+            "slugRequired": "المعرّف مطلوب"
+        }
+    },
+    "units": {
+        "title": "الوحدات",
+        "description": "إدارة وحدات القياس",
+        "createButton": "وحدة جديدة",
+        "empty": {
+            "title": "لا توجد وحدات بعد",
+            "description": "أضف وحدات أساسية مثل الكيلوغرام أو اللتر أو القطعة"
+        },
+        "columns": {
+            "name": "الاسم",
+            "symbol": "الرمز",
+            "actions": ""
+        },
+        "form": {
+            "createTitle": "وحدة جديدة",
+            "editTitle": "تعديل الوحدة",
+            "createDescription": "أدخل تفاصيل الوحدة الجديدة",
+            "editDescription": "حدّث تفاصيل الوحدة",
+            "name": "اسم الوحدة",
+            "namePlaceholder": "كيلوغرام",
+            "symbol": "الرمز",
+            "symbolPlaceholder": "kg",
+            "symbolHint": "قصير وفريد (مثل kg، L، pcs)",
+            "cancel": "إلغاء",
+            "save": "حفظ التغييرات",
+            "create": "إنشاء",
+            "saving": "جارٍ الحفظ..."
+        },
+        "confirmDelete": {
+            "title": "حذف الوحدة",
+            "description": "هل أنت متأكد من حذف \"{name}\"؟",
+            "confirm": "حذف",
+            "cancel": "إلغاء"
+        },
+        "toast": {
+            "created": "تم إنشاء الوحدة",
+            "updated": "تم تحديث الوحدة",
+            "deleted": "تم حذف الوحدة",
+            "cannotDeleteHasDeps": "هذه الوحدة مستخدمة من قبل المنتجات"
+        },
+        "validation": {
+            "nameMin": "حرفان على الأقل",
+            "symbolRequired": "الرمز مطلوب",
+            "symbolFormat": "فقط أحرف وأرقام و . _ و -"
+        }
+    },
+    "products": {
+        "title": "المنتجات",
+        "description": "إدارة المنتجات والأصناف",
+        "createButton": "منتج جديد",
+        "searchPlaceholder": "بحث بالاسم أو العلامة أو SKU...",
+        "allCategories": "كل الفئات",
+        "allStatuses": "الكل",
+        "activeOnly": "النشطة فقط",
+        "inactiveOnly": "غير النشطة فقط",
+        "empty": {
+            "title": "لا توجد منتجات بعد",
+            "description": "أنشئ أول منتج"
+        },
+        "columns": {
+            "image": "",
+            "name": "الاسم",
+            "category": "الفئة",
+            "brand": "العلامة",
+            "variants": "الأصناف",
+            "status": "الحالة",
+            "actions": ""
+        },
+        "status": {
+            "active": "نشط",
+            "inactive": "غير نشط"
+        },
+        "variantsCount": "{count} صنف",
+        "form": {
+            "createTitle": "منتج جديد",
+            "editTitle": "تعديل المنتج",
+            "createDescription": "أدخل تفاصيل المنتج الأساسية. يمكنك إضافة الأصناف والصور بعد الإنشاء.",
+            "editDescription": "حدّث تفاصيل المنتج",
+            "name": "اسم المنتج",
+            "namePlaceholder": "مثلاً: قميص قطني",
+            "slug": "المعرّف",
+            "slugPlaceholder": "cotton-tshirt",
+            "slugHint": "أحرف إنجليزية صغيرة وأرقام وشرطات فقط",
+            "brand": "العلامة (اختياري)",
+            "brandPlaceholder": "Acme",
+            "description": "الوصف (اختياري)",
+            "descriptionPlaceholder": "وصف المنتج...",
+            "category": "الفئة",
+            "categoryPlaceholder": "— (بدون فئة)",
+            "unit": "الوحدة",
+            "unitPlaceholder": "— (بدون وحدة)",
+            "isActive": "نشط",
+            "cancel": "إلغاء",
+            "save": "حفظ التغييرات",
+            "create": "إنشاء منتج",
+            "saving": "جارٍ الحفظ..."
+        },
+        "confirmDelete": {
+            "title": "حذف المنتج",
+            "description": "هل أنت متأكد من حذف \"{name}\"؟ لا يمكن التراجع.",
+            "confirm": "حذف"
+        },
+        "toast": {
+            "created": "تم إنشاء المنتج",
+            "updated": "تم تحديث المنتج",
+            "deleted": "تم حذف المنتج",
+            "cannotDeleteHasDeps": "هذا المنتج يحتوي على مخزون أو سجل. قم بتعطيله."
+        },
+        "validation": {
+            "nameMin": "حرفان على الأقل",
+            "slugRequired": "المعرّف مطلوب",
+            "slugFormat": "أحرف صغيرة وأرقام وشرطات فقط"
+        }
+    },
+    "productDetail": {
+        "backToList": "العودة للمنتجات",
+        "info": "تفاصيل المنتج",
+        "brand": "العلامة",
+        "category": "الفئة",
+        "unit": "الوحدة",
+        "status": "الحالة",
+        "description": "الوصف",
+        "variantsTitle": "الأصناف",
+        "variantsDescription": "كل صنف له SKU فريد ويتتبع المخزون بشكل مستقل",
+        "addVariant": "صنف جديد",
+        "noVariants": "لا توجد أصناف بعد",
+        "noVariantsDescription": "أضف أول صنف (مثل اللون/المقاس)",
+        "imagesTitle": "الصور",
+        "imagesDescription": "إدارة صور المنتج",
+        "addImage": "إضافة صورة",
+        "noImages": "لا توجد صور بعد",
+        "noImagesDescription": "أضف أول صورة للمنتج",
+        "variantColumns": {
+            "sku": "SKU",
+            "name": "الاسم",
+            "barcode": "الباركود",
+            "costPrice": "التكلفة",
+            "salePrice": "سعر البيع",
+            "status": "الحالة",
+            "actions": ""
+        },
+        "confirmDeleteVariant": {
+            "title": "حذف الصنف",
+            "description": "هل أنت متأكد من حذف \"{sku}\"؟",
+            "confirm": "حذف"
+        },
+        "confirmDeleteImage": {
+            "title": "حذف الصورة",
+            "description": "هل أنت متأكد من حذف هذه الصورة؟",
+            "confirm": "حذف"
+        },
+        "toast": {
+            "variantCreated": "تم إنشاء الصنف",
+            "variantUpdated": "تم تحديث الصنف",
+            "variantDeleted": "تم حذف الصنف",
+            "imageAdded": "تمت إضافة الصورة",
+            "imageRemoved": "تم حذف الصورة",
+            "cannotDeleteVariantHasDeps": "هذا الصنف لديه مخزون أو سجل. قم بتعطيله."
+        }
+    },
+    "variantForm": {
+        "createTitle": "صنف جديد",
+        "editTitle": "تعديل الصنف",
+        "createDescription": "أدخل SKU والباركود والسعر والسمات",
+        "editDescription": "حدّث تفاصيل الصنف",
+        "sku": "SKU",
+        "skuPlaceholder": "TS-RED-M",
+        "skuHint": "فريد داخل مؤسستك",
+        "barcode": "الباركود (اختياري)",
+        "barcodePlaceholder": "1234567890",
+        "name": "اسم الصنف (اختياري)",
+        "namePlaceholder": "أحمر / M",
+        "costPrice": "سعر التكلفة (اختياري)",
+        "salePrice": "سعر البيع (اختياري)",
+        "attributes": "السمات",
+        "attributesHint": "أزواج مفتاح-قيمة (مثل color = red، size = M)",
+        "attributeKey": "المفتاح",
+        "attributeValue": "القيمة",
+        "addAttribute": "إضافة سمة",
+        "isActive": "نشط",
+        "cancel": "إلغاء",
+        "save": "حفظ التغييرات",
+        "create": "إنشاء صنف",
+        "saving": "جارٍ الحفظ..."
+    },
+    "imageForm": {
+        "title": "إضافة صورة",
+        "description": "أدخل رابط الصورة (URL فقط حالياً)",
+        "url": "رابط الصورة",
+        "urlPlaceholder": "https://example.com/image.jpg",
+        "alt": "النص البديل (اختياري)",
+        "altPlaceholder": "وصف قصير للصورة",
+        "position": "الترتيب (اختياري)",
+        "cancel": "إلغاء",
+        "add": "إضافة",
+        "adding": "جارٍ الإضافة..."
+    },
+    "inventory": {
+        "title": "المخزون",
+        "description": "عرض وإدارة المخزون في المستودعات",
+        "stockIn": "إدخال مخزون",
+        "stockOut": "إخراج مخزون",
+        "transfer": "تحويل",
+        "searchPlaceholder": "بحث بالاسم أو SKU أو الباركود...",
+        "allWarehouses": "جميع المستودعات",
+        "lowStockOnly": "المخزون المنخفض فقط",
+        "empty": {
+            "title": "لا توجد سجلات مخزون بعد",
+            "description": "ابدأ بتسجيل أول إدخال"
+        },
+        "columns": {
+            "product": "المنتج",
+            "warehouse": "المستودع",
+            "quantity": "الكمية",
+            "reserved": "محجوز",
+            "available": "متاح",
+            "limits": "الحد الأدنى / الأقصى",
+            "actions": ""
+        },
+        "noLocation": "— (بدون رف)",
+        "lowStockBadge": "منخفض",
+        "setLimits": "ضبط الحدود",
+        "toast": {
+            "stockInSuccess": "تم تسجيل الإدخال",
+            "stockOutSuccess": "تم تسجيل الإخراج",
+            "transferSuccess": "تم التحويل بنجاح",
+            "limitsUpdated": "تم حفظ الحدود",
+            "requiredVariant": "يجب اختيار نوع المنتج.",
+            "requiredWarehouse": "يجب اختيار المستودع.",
+            "validQuantity": "يجب أن تكون الكمية عددًا صحيحًا موجبًا.",
+            "requiredFromWarehouse": "يجب اختيار المستودع المصدر.",
+            "requiredToWarehouse": "يجب اختيار المستودع الوجهة.",
+            "requiredDiffWarehouse": "يجب أن يكون المستودع المصدر مختلفًا عن المستودع الوجهة."
+        }
+    },
+    "stockMovement": {
+        "inTitle": "إدخال مخزون",
+        "outTitle": "إخراج مخزون",
+        "inDescription": "حدد الكمية الواردة والسبب",
+        "outDescription": "حدد الكمية الصادرة والسبب",
+        "product": "المنتج",
+        "productPlaceholder": "— اختر المنتج —",
+        "variant": "الصنف",
+        "variantPlaceholder": "— اختر الصنف —",
+        "warehouse": "المستودع",
+        "warehousePlaceholder": "— اختر المستودع —",
+        "location": "الرف (اختياري)",
+        "locationPlaceholder": "— بدون رف —",
+        "quantity": "الكمية",
+        "reason": "السبب",
+        "note": "ملاحظة (اختياري)",
+        "notePlaceholder": "ملاحظة قصيرة...",
+        "cancel": "إلغاء",
+        "submitIn": "تسجيل الإدخال",
+        "submitOut": "تسجيل الإخراج",
+        "submitting": "جارٍ التسجيل..."
+    },
+    "transfer": {
+        "title": "تحويل بين المستودعات",
+        "description": "انقل المخزون من مستودع/رف إلى آخر",
+        "fromSection": "من",
+        "toSection": "إلى",
+        "warehouse": "المستودع",
+        "location": "الرف",
+        "noLocation": "— بدون رف —",
+        "cancel": "إلغاء",
+        "submit": "تحويل",
+        "submitting": "جارٍ التحويل..."
+    },
+    "setLimits": {
+        "title": "ضبط حدود المخزون",
+        "description": "يظهر تحذير عند وصول المخزون إلى الحد الأدنى",
+        "minStock": "الحد الأدنى للمخزون",
+        "maxStock": "الحد الأقصى (اختياري)",
+        "cancel": "إلغاء",
+        "save": "حفظ",
+        "saving": "جارٍ الحفظ..."
+    },
+    "movements": {
+        "title": "سجل الحركات",
+        "description": "جميع الإدخالات والإخراجات والتحويلات",
+        "empty": {
+            "title": "لا توجد حركات مسجلة",
+            "description": "ستظهر هنا بمجرد تسجيل أول عملية"
+        },
+        "filters": {
+            "allTypes": "كل الأنواع",
+            "allReasons": "كل الأسباب",
+            "allWarehouses": "كل المستودعات",
+            "fromDate": "من تاريخ",
+            "toDate": "إلى تاريخ"
+        },
+        "columns": {
+            "date": "التاريخ",
+            "type": "النوع",
+            "product": "المنتج",
+            "warehouse": "المستودع",
+            "quantity": "الكمية",
+            "reason": "السبب",
+            "user": "المستخدم",
+            "note": "ملاحظة"
+        },
+        "types": {
+            "IN": "إدخال",
+            "OUT": "إخراج",
+            "TRANSFER": "تحويل",
+            "ADJUSTMENT": "تعديل"
+        },
+        "reasons": {
+            "PURCHASE": "شراء",
+            "SALE": "بيع",
+            "RETURN": "إرجاع",
+            "DAMAGE": "تلف",
+            "LOSS": "فقدان",
+            "FOUND": "تم العثور",
+            "RECOUNT": "إعادة جرد",
+            "TRANSFER": "تحويل",
+            "MANUAL": "يدوي"
+        }
+    },
+    "reports": {
+        "title": "التقارير",
+        "description": "تحليل المخزون والقيمة وحركة الأصناف",
+        "tabs": {
+            "overview": "نظرة عامة",
+            "value": "قيمة المخزون",
+            "trends": "اتجاهات الحركة",
+            "lowStock": "مخزون منخفض"
+        },
+        "stats": {
+            "inventoryValue": "قيمة المخزون",
+            "totalQuantity": "الكمية الإجمالية",
+            "products": "المنتجات",
+            "variants": "الأصناف",
+            "warehouses": "المستودعات",
+            "categories": "الفئات",
+            "lowStock": "مخزون منخفض",
+            "outOfStock": "غير متوفر",
+            "itemsCount": "{count} عنصر"
+        },
+        "charts": {
+            "valueByWarehouse": "قيمة المخزون حسب المستودع",
+            "valueByCategory": "قيمة المخزون حسب الفئة",
+            "movementTrend": "اتجاه الإدخال والإخراج",
+            "noWarehouses": "لا توجد مستودعات بعد",
+            "noCategories": "لا توجد فئات بعد",
+            "noMovements": "لا توجد حركات في هذه الفترة",
+            "legend": {
+                "in": "إدخال",
+                "out": "إخراج",
+                "transfer": "تحويل"
+            }
+        },
+        "trend": {
+            "groupByDay": "يومي",
+            "groupByWeek": "أسبوعي",
+            "last7Days": "آخر 7 أيام",
+            "last30Days": "آخر 30 يوماً",
+            "last90Days": "آخر 90 يوماً"
+        },
+        "lowStock": {
+            "title": "عناصر بمخزون منخفض",
+            "description": "العناصر التي وصلت إلى الحد الأدنى أو أقل",
+            "empty": "كل شيء على ما يرام! لا يوجد عنصر أقل من الحد الأدنى",
+            "columns": {
+                "product": "المنتج",
+                "warehouse": "المستودع",
+                "quantity": "الكمية",
+                "minStock": "الحد الأدنى",
+                "deficit": "النقص"
+            }
+        },
+        "recentMovements": {
+            "title": "أحدث الحركات",
+            "empty": "لا توجد حركات بعد",
+            "viewAll": "عرض الكل",
+            "columns": {
+                "date": "التاريخ",
+                "product": "المنتج",
+                "warehouse": "المستودع",
+                "quantity": "الكمية",
+                "type": "النوع"
+            }
+        }
+    },
+    "settings": {
+        "title": "الإعدادات",
+        "description": "إدارة حسابك ومؤسستك والأعضاء",
+        "tabs": {
+            "profile": "الملف الشخصي",
+            "organization": "المؤسسة",
+            "members": "الأعضاء",
+            "invitations": "الدعوات"
+        },
+        "profile": {
+            "title": "المعلومات الشخصية",
+            "description": "إدارة اسمك ومعلومات الاتصال",
+            "email": "البريد الإلكتروني",
+            "emailHint": "لا يمكن تغيير البريد الإلكتروني",
+            "fullName": "الاسم الكامل",
+            "avatarUrl": "رابط الصورة الشخصية (اختياري)",
+            "save": "حفظ التغييرات",
+            "saving": "جارٍ الحفظ...",
+            "updated": "تم تحديث الملف الشخصي",
+            "logoutSection": {
+                "title": "تسجيل الخروج",
+                "description": "ستحتاج إلى تسجيل الدخول مرة أخرى للوصول إلى حسابك",
+                "button": "تسجيل الخروج",
+                "confirmTitle": "تسجيل الخروج",
+                "confirmDescription": "هل أنت متأكد من تسجيل الخروج؟",
+                "confirm": "تسجيل الخروج"
+            }
+        },
+        "organization": {
+            "title": "معلومات المؤسسة",
+            "description": "تفاصيل المؤسسة النشطة",
+            "name": "اسم المؤسسة",
+            "slug": "المعرّف",
+            "status": "الحالة",
+            "role": "دورك",
+            "createdAt": "تاريخ الإنشاء",
+            "statuses": {
+                "ACTIVE": "نشط",
+                "TRIAL": "تجريبي",
+                "SUSPENDED": "معلّق",
+                "CANCELED": "ملغى"
+            }
+        },
+        "members": {
+            "title": "أعضاء المؤسسة",
+            "description": "إدارة الأعضاء وأدوارهم",
+            "inviteButton": "دعوة عضو",
+            "empty": "لا يوجد أعضاء مدعوون بعد",
+            "columns": {
+                "name": "الاسم",
+                "email": "البريد",
+                "role": "الدور",
+                "joinedAt": "تاريخ الانضمام",
+                "actions": ""
+            },
+            "roles": {
+                "OWNER": "المالك",
+                "ADMIN": "مدير",
+                "MANAGER": "مشرف",
+                "OPERATOR": "مشغّل",
+                "VIEWER": "مشاهد"
+            },
+            "changeRole": "تغيير الدور",
+            "remove": "إزالة",
+            "you": "أنت",
+            "confirmRemove": {
+                "title": "إزالة عضو",
+                "description": "هل أنت متأكد من إزالة \"{name}\" من المؤسسة؟",
+                "confirm": "إزالة"
+            },
+            "toast": {
+                "roleUpdated": "تم تحديث دور العضو",
+                "memberRemoved": "تمت إزالة العضو",
+                "cannotModifySelf": "لا يمكنك تغيير دورك أو عضويتك"
+            }
+        },
+        "invite": {
+            "title": "دعوة عضو جديد",
+            "description": "أدخل البريد الإلكتروني والدور",
+            "email": "البريد الإلكتروني",
+            "role": "الدور",
+            "cancel": "إلغاء",
+            "submit": "إرسال الدعوة",
+            "sending": "جارٍ الإرسال...",
+            "sent": "تم إرسال الدعوة إلى {email}"
+        },
+        "invitations": {
+            "title": "الدعوات المعلقة",
+            "description": "الدعوات التي لم يتم قبولها بعد",
+            "empty": "لا توجد دعوات معلقة",
+            "columns": {
+                "email": "البريد",
+                "role": "الدور",
+                "expiresAt": "تنتهي في",
+                "actions": ""
+            },
+            "revoke": "إلغاء الدعوة",
+            "confirmRevoke": {
+                "title": "إلغاء الدعوة",
+                "description": "إلغاء الدعوة المرسلة إلى \"{email}\"؟",
+                "confirm": "إلغاء"
+            },
+            "toast": {
+                "revoked": "تم إلغاء الدعوة"
+            }
+        }
+    },
+    "acceptInvitation": {
+        "title": "قبول الدعوة",
+        "description": "تمت دعوتك للانضمام إلى \"{name}\"",
+        "accept": "قبول والانضمام",
+        "accepting": "جارٍ القبول...",
+        "decline": "رفض",
+        "success": "لقد انضممت إلى المؤسسة",
+        "invalid": "رابط الدعوة غير صالح أو منتهي الصلاحية"
+    }
+}

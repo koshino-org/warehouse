@@ -1,0 +1,22 @@
+info:
+  name: updateProduct
+  type: http
+  seq: 19
+
+http:
+  method: POST
+  url: "{{whBaseUrl}}/products/$PRODUCT_ID"
+  body:
+    type: json
+    data: |-
+      {
+          "brand": null
+        }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

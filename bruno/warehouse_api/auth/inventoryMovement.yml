@@ -1,0 +1,22 @@
+info:
+  name: inventoryMovement
+  type: http
+  seq: 32
+
+http:
+  method: GET
+  url: "{{whBaseUrl}}/inventory/movements?transferGroup=$TG"
+  params:
+    - name: transferGroup
+      value: $TG
+      type: query
+  body:
+    type: form-urlencoded
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

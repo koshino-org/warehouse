@@ -1,0 +1,23 @@
+info:
+  name: inviteMember
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{whBaseUrl}}/tenants/members/invite"
+  body:
+    type: json
+    data: |-
+      {
+        "email": "",
+        "role": ""
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

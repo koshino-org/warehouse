@@ -1,0 +1,29 @@
+info:
+  name: inventoryIn
+  type: http
+  seq: 26
+
+http:
+  method: POST
+  url: "{{whBaseUrl}}/inventory/in"
+  body:
+    type: form-urlencoded
+    data:
+      - name: variantId
+        value: ""
+      - name: warehouseId
+        value: ""
+      - name: locationId
+        value: ""
+      - name: quantity
+        value: ""
+      - name: reason
+        value: ""
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

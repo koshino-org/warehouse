@@ -1,0 +1,33 @@
+info:
+  name: createProduct
+  type: http
+  seq: 15
+
+http:
+  method: POST
+  url: "{{whBaseUrl}}/products"
+  body:
+    type: json
+    data: |-
+      {
+          "name": "T-Shirt",
+          "slug": "t-shirt",
+          "brand": "Acme",
+          "categoryId": "cmvfe1l2l0001rpjljkbx82mc",
+          "unitId": "cmvfdzdny0000rpjlxs4f7n4z",
+          "variants": [
+            {"sku":"TS-RED-M","name":"Red / M","costPrice":10,"salePrice":25,"attributes":{"color":"red","size":"M"}},
+            {"sku":"TS-RED-L","name":"Red / L","costPrice":10,"salePrice":25,"attributes":{"color":"red","size":"L"}}
+          ],
+          "images": [
+            {"url":"https://example.com/tshirt.jpg","alt":"T-Shirt","position":0}
+          ]
+        }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

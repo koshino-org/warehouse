@@ -1,0 +1,22 @@
+info:
+  name: stockMovementWeekly
+  type: http
+  seq: 36
+
+http:
+  method: GET
+  url: "{{whBaseUrl}}/reports/stock-movements?groupBy=week"
+  params:
+    - name: groupBy
+      value: week
+      type: query
+  body:
+    type: form-urlencoded
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

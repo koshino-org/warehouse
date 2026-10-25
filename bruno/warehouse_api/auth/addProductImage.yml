@@ -1,0 +1,19 @@
+info:
+  name: addProductImage
+  type: http
+  seq: 24
+
+http:
+  method: POST
+  url: "{{whBaseUrl}}/products/$PRODUCT_ID/images"
+  body:
+    type: json
+    data: '{"url":"https://example.com/b.jpg","alt":"B"}'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

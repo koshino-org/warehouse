@@ -1,0 +1,25 @@
+info:
+  name: stockMovementCostum
+  type: http
+  seq: 37
+
+http:
+  method: GET
+  url: "{{whBaseUrl}}/reports/stock-movements?fromDate=2025-01-01&toDate=2025-01-31"
+  params:
+    - name: fromDate
+      value: 2025-01-01
+      type: query
+    - name: toDate
+      value: 2025-01-31
+      type: query
+  body:
+    type: form-urlencoded
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

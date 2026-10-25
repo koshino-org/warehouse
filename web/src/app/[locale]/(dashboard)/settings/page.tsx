@@ -1,0 +1,11 @@
+// src/app/[locale]/(dashboard)/settings/page.tsx
+import { redirect } from '@/i18n/navigation';
+
+export default async function SettingsIndexPage({
+    params,
+}: {
+    params: Promise<{ locale: string }>;
+}) {
+    const { locale } = await params;
+    redirect({ href: '/settings/profile', locale });
+}

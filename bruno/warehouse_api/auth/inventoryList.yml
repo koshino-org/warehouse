@@ -1,0 +1,22 @@
+info:
+  name: inventoryList
+  type: http
+  seq: 29
+
+http:
+  method: GET
+  url: "{{whBaseUrl}}/inventory?warehouseId=$WH_A"
+  params:
+    - name: warehouseId
+      value: $WH_A
+      type: query
+  body:
+    type: form-urlencoded
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,26 @@
+opencollection: 1.0.0
+
+info:
+  name: warehouse_api
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+request:
+  headers:
+    - name: Authorization
+      value: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJjbXZjcWRzZGwwMDAwa2tqbDZ1Y2NxYW1zIiwiZW1haWwiOiJtQGdtYWlsLmNvbSIsInNpZCI6ImNtdmUzYzAzZzAwMGF5ZGpsNWNxZWUwbXYiLCJ0aWQiOiJjbXZjczRrZWYwMDAwcnNqbG1xdXVrcnk0Iiwicm9sZSI6Ik9XTkVSIiwidmVyIjo0LCJ0eXBlIjoiYWNjZXNzIiwiaWF0IjoxNzkyNjg1MDA4LCJpc3MiOiJ3YXJlaG91c2UiLCJhdWQiOiJ3YXJlaG91c2UtYXBwIiwiZXhwIjoxNzkyNjg1OTA4fQ.H7Vl8EL-PM9Spf1IEJIknQWr5S6AaGVFthClyD-USgQ
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

@@ -1,0 +1,18 @@
+info:
+  name: inventoryValue
+  type: http
+  seq: 34
+
+http:
+  method: GET
+  url: "{{whBaseUrl}}/reports/inventory-value"
+  body:
+    type: form-urlencoded
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

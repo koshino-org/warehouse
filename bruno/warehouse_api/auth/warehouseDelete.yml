@@ -1,0 +1,19 @@
+info:
+  name: warehouseDelete
+  type: http
+  seq: 14
+
+http:
+  method: DELETE
+  url: "{{whBaseUrl}}/warehouses/cmve2sg9o0005ydjlu8i4f1mj"
+  body:
+    type: json
+    data: ""
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

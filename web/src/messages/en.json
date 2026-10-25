@@ -1,0 +1,810 @@
+{
+    "common": {
+        "appName": "Kosino",
+        "loading": "Loading...",
+        "save": "Save",
+        "cancel": "Cancel",
+        "delete": "Delete",
+        "edit": "Edit",
+        "create": "Create",
+        "search": "Search",
+        "close": "Close",
+        "confirm": "Confirm",
+        "back": "Back",
+        "next": "Next",
+        "previous": "Previous",
+        "yes": "Yes",
+        "no": "No",
+        "language": "Language",
+        "theme": "Theme",
+        "light": "Light",
+        "dark": "Dark",
+        "system": "System",
+        "logout": "Logout",
+        "profile": "Profile",
+        "settings": "Settings",
+        "loggedOut": "You have been logged out."
+    },
+    "errors": {
+        "INVALID_CREDENTIALS": "Invalid email or password",
+        "EMAIL_ALREADY_EXISTS": "This email is already registered",
+        "EMAIL_NOT_VERIFIED": "Your email is not verified. Please check your inbox",
+        "ACCOUNT_DISABLED": "Your account has been disabled",
+        "TOKEN_EXPIRED": "Your session has expired. Please sign in again",
+        "TOKEN_INVALID": "Invalid session. Please sign in again",
+        "UNAUTHORIZED": "Please sign in",
+        "OAUTH_EMAIL_MISMATCH": "This account is linked to another user",
+        "TENANT_NOT_FOUND": "Organization not found",
+        "TENANT_SUSPENDED": "This organization is inactive",
+        "TENANT_SLUG_TAKEN": "This slug is already in use",
+        "MEMBERSHIP_REQUIRED": "Switch to an organization first",
+        "INSUFFICIENT_ROLE": "You don't have permission for this action",
+        "WAREHOUSE_NOT_FOUND": "Warehouse not found",
+        "LOCATION_NOT_FOUND": "Shelf not found",
+        "WAREHOUSE_CODE_TAKEN": "This warehouse code is already in use",
+        "LOCATION_CODE_TAKEN": "This shelf code already exists in this warehouse",
+        "WAREHOUSE_HAS_INVENTORY": "Cannot delete a warehouse with active inventory",
+        "LOCATION_HAS_INVENTORY": "Cannot delete a shelf with active inventory",
+        "VARIANT_NOT_FOUND": "Product variant not found",
+        "SKU_ALREADY_EXISTS": "This SKU is already in use",
+        "INSUFFICIENT_STOCK": "Insufficient stock",
+        "INVALID_MOVEMENT": "Invalid inventory operation",
+        "NOT_FOUND": "Resource not found",
+        "FORBIDDEN": "Access denied",
+        "VALIDATION_ERROR": "Invalid input data",
+        "CONFLICT": "Data conflict",
+        "RATE_LIMITED": "Too many requests. Please wait a moment",
+        "INTERNAL_ERROR": "Internal server error. Please try again",
+        "UNKNOWN": "Unknown error",
+        "CATEGORY_SLUG_TAKEN": "This category slug is already in use.",
+        "CATEGORY_HAS_DEPENDENCIES": "This category has dependent records and cannot be deleted.",
+        "CATEGORY_NOT_FOUND": "Category not found.",
+        "UNIT_NOT_FOUND": "Unit of measurement not found.",
+        "DUPLICATE_SKU": "This SKU is already in use.",
+        "BARCODE_ALREADY_EXIST": "This barcode already exists.",
+        "PRODUCT_SLUG_TAKEN": "This product slug is already in use.",
+        "PRODUCT_HAS_DEPENDENCIES": "This product has dependent records and cannot be deleted.",
+        "PRODUCT_NOT_FOUND": "Product not found.",
+        "VARIANT_HAS_DEPENDENCIES": "This product variant has dependent records and cannot be deleted."
+    },
+    "auth": {
+        "loginTitle": "Sign in to Kosino",
+        "loginSubtitle": "Enter your email and password to continue",
+        "registerTitle": "Create a new account",
+        "registerSubtitle": "Fill in the form below to create your account",
+        "email": "Email",
+        "password": "Password",
+        "confirmPassword": "Confirm password",
+        "fullName": "Full name (optional)",
+        "forgotPassword": "Forgot password?",
+        "login": "Sign in",
+        "loggingIn": "Signing in...",
+        "register": "Sign up",
+        "registering": "Creating account...",
+        "noAccount": "Don't have an account?",
+        "haveAccount": "Already registered?",
+        "registerLink": "Sign up",
+        "loginLink": "Sign in",
+        "orContinueWith": "Or continue with",
+        "forgotTitle": "Reset password",
+        "forgotSubtitle": "Enter your email and we'll send you a reset link",
+        "sendResetLink": "Send reset link",
+        "sending": "Sending...",
+        "checkEmail": "Check your email",
+        "verifyEmailTitle": "Verify email",
+        "verifyEmailSent": "Verification email sent. Please check your inbox.",
+        "verifyEmailSuccess": "Your email has been verified successfully.",
+        "verifyEmailFailed": "The verification link is invalid or expired.",
+        "resetPasswordTitle": "Set a new password",
+        "newPassword": "New password",
+        "resetPassword": "Set password",
+        "resettingPassword": "Updating...",
+        "passwordResetSuccess": "Password changed successfully. You can now sign in.",
+        "heroTitle": "Manage your inventory smartly",
+        "heroDescription": "Kosino is a cloud inventory management system for growing businesses — fast, secure, and scalable.",
+        "feature1": "Multiple warehouses and shelves",
+        "feature2": "Products with variants",
+        "feature3": "Real-time inventory and value reports",
+        "feature4": "Multiple users with different roles",
+        "forgotSentHint": "If this email is registered, we've sent you a reset link",
+        "newPasswordHint": "Choose a strong new password",
+        "verifyingEmail": "Verifying email...",
+        "verifyEmailFailedTitle": "Verification failed",
+        "redirectingToLogin": "Redirecting to login..."
+    },
+    "validation": {
+        "email": "Please enter a valid email",
+        "required": "This field is required",
+        "minLength": "Minimum {min} characters",
+        "passwordMin": "At least 8 characters",
+        "passwordUpper": "Must contain an uppercase letter",
+        "passwordLower": "Must contain a lowercase letter",
+        "passwordDigit": "Must contain a digit",
+        "passwordMatch": "Passwords do not match"
+    },
+    "dashboard": {
+        "title": "Dashboard",
+        "greeting": "Hello {name}",
+        "tenantsCount": "Tenants",
+        "stats": {
+            "products": "Products",
+            "variants": "Variants",
+            "warehouses": "Warehouses",
+            "categories": "Categories",
+            "stockQuantity": "Total quantity",
+            "inventoryValue": "Inventory value",
+            "lowStock": "Low stock",
+            "outOfStock": "Out of stock"
+        },
+        "recentMovements": "Recent movements",
+        "noData": "No data to display"
+    },
+    "nav": {
+        "dashboard": "Dashboard",
+        "products": "Products",
+        "inventory": "Inventory",
+        "warehouses": "Warehouses",
+        "categories": "Categories",
+        "units": "Units",
+        "reports": "Reports",
+        "settings": "Settings",
+        "movements": "Movement history"
+    },
+    "onboarding": {
+        "title": "Create organization",
+        "subtitle": "Create your first organization to get started",
+        "name": "Organization name",
+        "slug": "Slug (optional)",
+        "slugHint": "Lowercase letters, digits, and dashes only",
+        "create": "Create organization",
+        "creating": "Creating..."
+    },
+    "tenantSwitcher": {
+        "label": "Current organization",
+        "switch": "Switch organization",
+        "createNew": "Create new organization",
+        "noTenant": "You are not connected to any organization yet"
+    },
+    "warehouses": {
+        "title": "Warehouses",
+        "description": "Manage warehouses and shelves",
+        "createButton": "New warehouse",
+        "searchPlaceholder": "Search by name or code...",
+        "empty": {
+            "title": "No warehouses yet",
+            "description": "Create your first warehouse to start storing products"
+        },
+        "columns": {
+            "code": "Code",
+            "name": "Name",
+            "address": "Address",
+            "status": "Status",
+            "actions": ""
+        },
+        "status": {
+            "active": "Active",
+            "inactive": "Inactive"
+        },
+        "form": {
+            "createTitle": "New warehouse",
+            "editTitle": "Edit warehouse",
+            "createDescription": "Enter the new warehouse details",
+            "editDescription": "Update the warehouse details",
+            "code": "Warehouse code",
+            "codeHint": "Code is unique and cannot be changed",
+            "codePlaceholder": "WH-001",
+            "name": "Warehouse name",
+            "namePlaceholder": "Main warehouse",
+            "address": "Address (optional)",
+            "addressPlaceholder": "Tehran...",
+            "cancel": "Cancel",
+            "save": "Save changes",
+            "create": "Create warehouse",
+            "saving": "Saving..."
+        },
+        "confirmDelete": {
+            "title": "Delete warehouse",
+            "description": "Are you sure you want to delete \"{name}\"? This cannot be undone.",
+            "confirm": "Delete",
+            "cancel": "Cancel"
+        },
+        "toast": {
+            "created": "Warehouse created",
+            "updated": "Warehouse updated",
+            "deleted": "Warehouse deleted"
+        },
+        "validation": {
+            "codeRequired": "Code is required",
+            "codeFormat": "Only letters, digits, _ and -",
+            "nameMin": "At least 2 characters"
+        },
+        "detail": {
+            "backToList": "Back to list",
+            "info": "Warehouse details",
+            "locationsTitle": "Shelves",
+            "locationsDescription": "Manage this warehouse's shelves",
+            "addLocation": "New shelf",
+            "noLocations": "No shelves yet",
+            "noLocationsDescription": "Create the first shelf for this warehouse",
+            "locationCode": "Shelf code",
+            "locationName": "Shelf name",
+            "locationStatus": "Status",
+            "locationActions": ""
+        },
+        "locationForm": {
+            "createTitle": "New shelf",
+            "editTitle": "Edit shelf",
+            "code": "Shelf code",
+            "codePlaceholder": "A-01",
+            "name": "Shelf name (optional)",
+            "namePlaceholder": "First floor",
+            "cancel": "Cancel",
+            "save": "Save",
+            "create": "Create shelf",
+            "saving": "Saving..."
+        },
+        "confirmDeleteLocation": {
+            "title": "Delete shelf",
+            "description": "Are you sure you want to delete \"{code}\"?",
+            "confirm": "Delete"
+        },
+        "toastLocation": {
+            "created": "Shelf created",
+            "updated": "Shelf updated",
+            "deleted": "Shelf deleted",
+            "restored": "Previously deleted shelf restored"
+        }
+    },
+    "categories": {
+        "title": "Categories",
+        "description": "Manage the product category tree",
+        "createButton": "New category",
+        "searchPlaceholder": "Search...",
+        "empty": {
+            "title": "No categories yet",
+            "description": "Create your first category to organize products"
+        },
+        "columns": {
+            "name": "Name",
+            "slug": "Slug",
+            "parent": "Parent",
+            "products": "Products",
+            "actions": ""
+        },
+        "rootLabel": "— (root)",
+        "form": {
+            "createTitle": "New category",
+            "editTitle": "Edit category",
+            "createDescription": "Enter the new category details",
+            "editDescription": "Update the category details",
+            "name": "Name",
+            "namePlaceholder": "e.g. Electronics",
+            "slug": "Slug",
+            "slugPlaceholder": "electronics",
+            "slugHint": "Lowercase letters, digits, and dashes only",
+            "parent": "Parent category (optional)",
+            "parentPlaceholder": "— (root)",
+            "cancel": "Cancel",
+            "save": "Save changes",
+            "create": "Create",
+            "saving": "Saving..."
+        },
+        "confirmDelete": {
+            "title": "Delete category",
+            "description": "Are you sure you want to delete \"{name}\"?",
+            "confirm": "Delete",
+            "cancel": "Cancel"
+        },
+        "toast": {
+            "created": "Category created",
+            "updated": "Category updated",
+            "deleted": "Category deleted",
+            "cannotDeleteHasDeps": "This category has sub-categories or products and cannot be deleted"
+        },
+        "validation": {
+            "nameMin": "At least 2 characters",
+            "slugFormat": "Lowercase letters, digits, and dashes only",
+            "slugRequired": "Slug is required"
+        }
+    },
+    "units": {
+        "title": "Units",
+        "description": "Manage units of measure",
+        "createButton": "New unit",
+        "empty": {
+            "title": "No units yet",
+            "description": "Add base units such as kilogram, liter, or piece"
+        },
+        "columns": {
+            "name": "Name",
+            "symbol": "Symbol",
+            "actions": ""
+        },
+        "form": {
+            "createTitle": "New unit",
+            "editTitle": "Edit unit",
+            "createDescription": "Enter the new unit details",
+            "editDescription": "Update the unit details",
+            "name": "Unit name",
+            "namePlaceholder": "Kilogram",
+            "symbol": "Symbol",
+            "symbolPlaceholder": "kg",
+            "symbolHint": "Short and unique (e.g. kg, L, pcs)",
+            "cancel": "Cancel",
+            "save": "Save changes",
+            "create": "Create",
+            "saving": "Saving..."
+        },
+        "confirmDelete": {
+            "title": "Delete unit",
+            "description": "Are you sure you want to delete \"{name}\"?",
+            "confirm": "Delete"
+        },
+        "toast": {
+            "created": "Unit created",
+            "updated": "Unit updated",
+            "deleted": "Unit deleted",
+            "cannotDeleteHasDeps": "This unit is used by products"
+        },
+        "validation": {
+            "nameMin": "At least 2 characters",
+            "symbolRequired": "Symbol is required",
+            "symbolFormat": "Only letters, digits, ., _ and -"
+        }
+    },
+    "products": {
+        "title": "Products",
+        "description": "Manage products and variants",
+        "createButton": "New product",
+        "searchPlaceholder": "Search by name, brand or SKU...",
+        "allCategories": "All categories",
+        "allStatuses": "All",
+        "activeOnly": "Active only",
+        "inactiveOnly": "Inactive only",
+        "empty": {
+            "title": "No products yet",
+            "description": "Create your first product"
+        },
+        "columns": {
+            "image": "",
+            "name": "Name",
+            "category": "Category",
+            "brand": "Brand",
+            "variants": "Variants",
+            "status": "Status",
+            "actions": ""
+        },
+        "status": {
+            "active": "Active",
+            "inactive": "Inactive"
+        },
+        "variantsCount": "{count} variants",
+        "form": {
+            "createTitle": "New product",
+            "editTitle": "Edit product",
+            "createDescription": "Enter the base product details. You can add variants and images after creation.",
+            "editDescription": "Update the product details",
+            "name": "Product name",
+            "namePlaceholder": "e.g. Cotton T-Shirt",
+            "slug": "Slug",
+            "slugPlaceholder": "cotton-tshirt",
+            "slugHint": "Lowercase letters, digits, and dashes only",
+            "brand": "Brand (optional)",
+            "brandPlaceholder": "Acme",
+            "description": "Description (optional)",
+            "descriptionPlaceholder": "Product description...",
+            "category": "Category",
+            "categoryPlaceholder": "— (no category)",
+            "unit": "Unit",
+            "unitPlaceholder": "— (no unit)",
+            "isActive": "Active",
+            "cancel": "Cancel",
+            "save": "Save changes",
+            "create": "Create product",
+            "saving": "Saving..."
+        },
+        "confirmDelete": {
+            "title": "Delete product",
+            "description": "Are you sure you want to delete \"{name}\"? This cannot be undone.",
+            "confirm": "Delete"
+        },
+        "toast": {
+            "created": "Product created",
+            "updated": "Product updated",
+            "deleted": "Product deleted",
+            "cannotDeleteHasDeps": "This product has inventory or history. Deactivate it instead."
+        },
+        "validation": {
+            "nameMin": "At least 2 characters",
+            "slugRequired": "Slug is required",
+            "slugFormat": "Lowercase letters, digits, and dashes only"
+        }
+    },
+    "productDetail": {
+        "backToList": "Back to products",
+        "info": "Product info",
+        "brand": "Brand",
+        "category": "Category",
+        "unit": "Unit",
+        "status": "Status",
+        "description": "Description",
+        "variantsTitle": "Variants",
+        "variantsDescription": "Each variant has a unique SKU and tracks inventory separately",
+        "addVariant": "New variant",
+        "noVariants": "No variants yet",
+        "noVariantsDescription": "Add the first variant (e.g. color/size)",
+        "imagesTitle": "Images",
+        "imagesDescription": "Manage product images",
+        "addImage": "Add image",
+        "noImages": "No images yet",
+        "noImagesDescription": "Add the first product image",
+        "variantColumns": {
+            "sku": "SKU",
+            "name": "Name",
+            "barcode": "Barcode",
+            "costPrice": "Cost",
+            "salePrice": "Sale price",
+            "status": "Status",
+            "actions": ""
+        },
+        "confirmDeleteVariant": {
+            "title": "Delete variant",
+            "description": "Are you sure you want to delete \"{sku}\"?",
+            "confirm": "Delete"
+        },
+        "confirmDeleteImage": {
+            "title": "Delete image",
+            "description": "Are you sure you want to delete this image?",
+            "confirm": "Delete"
+        },
+        "toast": {
+            "variantCreated": "Variant created",
+            "variantUpdated": "Variant updated",
+            "variantDeleted": "Variant deleted",
+            "imageAdded": "Image added",
+            "imageRemoved": "Image removed",
+            "cannotDeleteVariantHasDeps": "This variant has inventory or history. Deactivate it instead."
+        }
+    },
+    "variantForm": {
+        "createTitle": "New variant",
+        "editTitle": "Edit variant",
+        "createDescription": "Enter SKU, barcode, price and attributes",
+        "editDescription": "Update the variant details",
+        "sku": "SKU",
+        "skuPlaceholder": "TS-RED-M",
+        "skuHint": "Unique within your organization",
+        "barcode": "Barcode (optional)",
+        "barcodePlaceholder": "1234567890",
+        "name": "Variant name (optional)",
+        "namePlaceholder": "Red / M",
+        "costPrice": "Cost price (optional)",
+        "salePrice": "Sale price (optional)",
+        "attributes": "Attributes",
+        "attributesHint": "Key-value pairs (e.g. color = red, size = M)",
+        "attributeKey": "Key",
+        "attributeValue": "Value",
+        "addAttribute": "Add attribute",
+        "isActive": "Active",
+        "cancel": "Cancel",
+        "save": "Save changes",
+        "create": "Create variant",
+        "saving": "Saving..."
+    },
+    "imageForm": {
+        "title": "Add image",
+        "description": "Enter the image URL (URL-only for now)",
+        "url": "Image URL",
+        "urlPlaceholder": "https://example.com/image.jpg",
+        "alt": "Alt text (optional)",
+        "altPlaceholder": "Short image description",
+        "position": "Order (optional)",
+        "cancel": "Cancel",
+        "add": "Add",
+        "adding": "Adding..."
+    },
+    "inventory": {
+        "title": "Inventory",
+        "description": "View and manage stock across warehouses",
+        "stockIn": "Stock in",
+        "stockOut": "Stock out",
+        "transfer": "Transfer",
+        "searchPlaceholder": "Search by product name, SKU or barcode...",
+        "allWarehouses": "All warehouses",
+        "lowStockOnly": "Low stock only",
+        "empty": {
+            "title": "No inventory records yet",
+            "description": "Start by recording the first stock-in"
+        },
+        "columns": {
+            "product": "Product",
+            "warehouse": "Warehouse",
+            "quantity": "Quantity",
+            "reserved": "Reserved",
+            "available": "Available",
+            "limits": "Min / Max",
+            "actions": ""
+        },
+        "noLocation": "— (no shelf)",
+        "lowStockBadge": "Low",
+        "setLimits": "Set limits",
+        "toast": {
+            "stockInSuccess": "Stock-in recorded",
+            "stockOutSuccess": "Stock-out recorded",
+            "transferSuccess": "Transfer completed",
+            "limitsUpdated": "Limits saved",
+            "requiredVariant": "Variant selection is required.",
+            "requiredWarehouse": "Warehouse selection is required.",
+            "validQuantity": "Quantity must be a positive integer.",
+            "requiredFromWarehouse": "Source warehouse selection is required.",
+            "requiredToWarehouse": "Destination warehouse selection is required.",
+            "requiredDiffWarehouse": "The source and destination warehouses must be different."
+        }
+    },
+    "stockMovement": {
+        "inTitle": "Stock in",
+        "outTitle": "Stock out",
+        "inDescription": "Specify the incoming quantity and reason",
+        "outDescription": "Specify the outgoing quantity and reason",
+        "product": "Product",
+        "productPlaceholder": "— Select product —",
+        "variant": "Variant",
+        "variantPlaceholder": "— Select variant —",
+        "warehouse": "Warehouse",
+        "warehousePlaceholder": "— Select warehouse —",
+        "location": "Shelf (optional)",
+        "locationPlaceholder": "— No shelf —",
+        "quantity": "Quantity",
+        "reason": "Reason",
+        "note": "Note (optional)",
+        "notePlaceholder": "Short note...",
+        "cancel": "Cancel",
+        "submitIn": "Record stock-in",
+        "submitOut": "Record stock-out",
+        "submitting": "Recording..."
+    },
+    "transfer": {
+        "title": "Transfer between warehouses",
+        "description": "Move stock from one warehouse/shelf to another",
+        "fromSection": "From",
+        "toSection": "To",
+        "warehouse": "Warehouse",
+        "location": "Shelf",
+        "noLocation": "— No shelf —",
+        "cancel": "Cancel",
+        "submit": "Transfer",
+        "submitting": "Transferring..."
+    },
+    "setLimits": {
+        "title": "Set inventory limits",
+        "description": "A warning is shown when stock reaches the minimum",
+        "minStock": "Minimum stock",
+        "maxStock": "Maximum stock (optional)",
+        "cancel": "Cancel",
+        "save": "Save",
+        "saving": "Saving..."
+    },
+    "movements": {
+        "title": "Movement history",
+        "description": "All stock-ins, stock-outs and transfers",
+        "empty": {
+            "title": "No movements recorded yet",
+            "description": "They will appear here once you record the first operation"
+        },
+        "filters": {
+            "allTypes": "All types",
+            "allReasons": "All reasons",
+            "allWarehouses": "All warehouses",
+            "fromDate": "From date",
+            "toDate": "To date"
+        },
+        "columns": {
+            "date": "Date",
+            "type": "Type",
+            "product": "Product",
+            "warehouse": "Warehouse",
+            "quantity": "Qty",
+            "reason": "Reason",
+            "user": "User",
+            "note": "Note"
+        },
+        "types": {
+            "IN": "In",
+            "OUT": "Out",
+            "TRANSFER": "Transfer",
+            "ADJUSTMENT": "Adjustment"
+        },
+        "reasons": {
+            "PURCHASE": "Purchase",
+            "SALE": "Sale",
+            "RETURN": "Return",
+            "DAMAGE": "Damage",
+            "LOSS": "Loss",
+            "FOUND": "Found",
+            "RECOUNT": "Recount",
+            "TRANSFER": "Transfer",
+            "MANUAL": "Manual"
+        }
+    },
+    "reports": {
+        "title": "Reports",
+        "description": "Analyze inventory, value and stock flow",
+        "tabs": {
+            "overview": "Overview",
+            "value": "Inventory value",
+            "trends": "Movement trends",
+            "lowStock": "Low stock"
+        },
+        "stats": {
+            "inventoryValue": "Inventory value",
+            "totalQuantity": "Total quantity",
+            "products": "Products",
+            "variants": "Variants",
+            "warehouses": "Warehouses",
+            "categories": "Categories",
+            "lowStock": "Low stock",
+            "outOfStock": "Out of stock",
+            "itemsCount": "{count} items"
+        },
+        "charts": {
+            "valueByWarehouse": "Inventory value by warehouse",
+            "valueByCategory": "Inventory value by category",
+            "movementTrend": "Stock-in / stock-out trend",
+            "noWarehouses": "No warehouses yet",
+            "noCategories": "No categories yet",
+            "noMovements": "No movements in this period",
+            "legend": {
+                "in": "In",
+                "out": "Out",
+                "transfer": "Transfer"
+            }
+        },
+        "trend": {
+            "groupByDay": "Daily",
+            "groupByWeek": "Weekly",
+            "last7Days": "Last 7 days",
+            "last30Days": "Last 30 days",
+            "last90Days": "Last 90 days"
+        },
+        "lowStock": {
+            "title": "Low stock items",
+            "description": "Items that have reached or fallen below the minimum",
+            "empty": "All good! No item is below the minimum stock",
+            "columns": {
+                "product": "Product",
+                "warehouse": "Warehouse",
+                "quantity": "Qty",
+                "minStock": "Min",
+                "deficit": "Deficit"
+            }
+        },
+        "recentMovements": {
+            "title": "Recent movements",
+            "empty": "No movements yet",
+            "viewAll": "View all",
+            "columns": {
+                "date": "Date",
+                "product": "Product",
+                "warehouse": "Warehouse",
+                "quantity": "Qty",
+                "type": "Type"
+            }
+        }
+    },
+    "settings": {
+        "title": "Settings",
+        "description": "Manage your account, organization and members",
+        "tabs": {
+            "profile": "Profile",
+            "organization": "Organization",
+            "members": "Members",
+            "invitations": "Invitations"
+        },
+        "profile": {
+            "title": "Personal info",
+            "description": "Manage your name and contact info",
+            "email": "Email",
+            "emailHint": "Email cannot be changed",
+            "fullName": "Full name",
+            "avatarUrl": "Avatar URL (optional)",
+            "save": "Save changes",
+            "saving": "Saving...",
+            "updated": "Profile updated",
+            "logoutSection": {
+                "title": "Sign out",
+                "description": "You'll need to sign in again to access your account",
+                "button": "Sign out",
+                "confirmTitle": "Sign out",
+                "confirmDescription": "Are you sure you want to sign out?",
+                "confirm": "Sign out"
+            }
+        },
+        "organization": {
+            "title": "Organization info",
+            "description": "Details of the active organization",
+            "name": "Organization name",
+            "slug": "Slug",
+            "status": "Status",
+            "role": "Your role",
+            "createdAt": "Created at",
+            "statuses": {
+                "ACTIVE": "Active",
+                "TRIAL": "Trial",
+                "SUSPENDED": "Suspended",
+                "CANCELED": "Canceled"
+            }
+        },
+        "members": {
+            "title": "Organization members",
+            "description": "Manage members and their roles",
+            "inviteButton": "Invite member",
+            "empty": "No members invited yet",
+            "columns": {
+                "name": "Name",
+                "email": "Email",
+                "role": "Role",
+                "joinedAt": "Joined at",
+                "actions": ""
+            },
+            "roles": {
+                "OWNER": "Owner",
+                "ADMIN": "Admin",
+                "MANAGER": "Manager",
+                "OPERATOR": "Operator",
+                "VIEWER": "Viewer"
+            },
+            "changeRole": "Change role",
+            "remove": "Remove",
+            "you": "You",
+            "confirmRemove": {
+                "title": "Remove member",
+                "description": "Are you sure you want to remove \"{name}\" from the organization?",
+                "confirm": "Remove"
+            },
+            "toast": {
+                "roleUpdated": "Member role updated",
+                "memberRemoved": "Member removed",
+                "cannotModifySelf": "You cannot change your own role or membership"
+            }
+        },
+        "invite": {
+            "title": "Invite new member",
+            "description": "Enter the email and role of the new member",
+            "email": "Email",
+            "role": "Role",
+            "cancel": "Cancel",
+            "submit": "Send invitation",
+            "sending": "Sending...",
+            "sent": "Invitation sent to {email}"
+        },
+        "invitations": {
+            "title": "Pending invitations",
+            "description": "Invitations that have not been accepted yet",
+            "empty": "No pending invitations",
+            "columns": {
+                "email": "Email",
+                "role": "Role",
+                "expiresAt": "Expires at",
+                "actions": ""
+            },
+            "revoke": "Revoke invitation",
+            "confirmRevoke": {
+                "title": "Revoke invitation",
+                "description": "Revoke the invitation sent to \"{email}\"?",
+                "confirm": "Revoke"
+            },
+            "toast": {
+                "revoked": "Invitation revoked"
+            }
+        }
+    },
+    "acceptInvitation": {
+        "title": "Accept invitation",
+        "description": "You've been invited to join \"{name}\"",
+        "accept": "Accept and join",
+        "accepting": "Accepting...",
+        "decline": "Decline",
+        "success": "You've joined the organization",
+        "invalid": "The invitation link is invalid or expired"
+    }
+}

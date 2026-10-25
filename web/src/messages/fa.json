@@ -1,0 +1,815 @@
+{
+    "common": {
+        "appName": "کوشینو",
+        "loading": "در حال بارگذاری...",
+        "save": "ذخیره",
+        "cancel": "لغو",
+        "delete": "حذف",
+        "edit": "ویرایش",
+        "create": "ایجاد",
+        "search": "جستجو",
+        "close": "بستن",
+        "confirm": "تأیید",
+        "back": "بازگشت",
+        "next": "بعدی",
+        "previous": "قبلی",
+        "yes": "بله",
+        "no": "خیر",
+        "language": "زبان",
+        "theme": "پوسته",
+        "light": "روشن",
+        "dark": "تاریک",
+        "system": "سیستم",
+        "logout": "خروج",
+        "profile": "پروفایل",
+        "settings": "تنظیمات",
+        "loggedOut": "از حساب خارج شدید"
+    },
+    "errors": {
+        "INVALID_CREDENTIALS": "ایمیل یا رمز عبور اشتباه است",
+        "EMAIL_ALREADY_EXISTS": "این ایمیل قبلاً ثبت شده است",
+        "EMAIL_NOT_VERIFIED": "ایمیل شما تأیید نشده است. صندوق ورودی را بررسی کنید",
+        "ACCOUNT_DISABLED": "حساب شما غیرفعال شده است",
+        "TOKEN_EXPIRED": "نشست شما منقضی شده. لطفاً دوباره وارد شوید",
+        "TOKEN_INVALID": "نشست نامعتبر است. لطفاً دوباره وارد شوید",
+        "UNAUTHORIZED": "لطفاً وارد شوید",
+        "OAUTH_EMAIL_MISMATCH": "این حساب به کاربر دیگری متصل است",
+        "TENANT_NOT_FOUND": "سازمان یافت نشد",
+        "TENANT_SUSPENDED": "این سازمان غیرفعال است",
+        "TENANT_SLUG_TAKEN": "این شناسه قبلاً استفاده شده است",
+        "MEMBERSHIP_REQUIRED": "ابتدا به یک سازمان سوییچ کنید",
+        "INSUFFICIENT_ROLE": "شما دسترسی لازم برای این عملیات را ندارید",
+        "WAREHOUSE_NOT_FOUND": "انبار یافت نشد",
+        "LOCATION_NOT_FOUND": "قفسه یافت نشد",
+        "WAREHOUSE_CODE_TAKEN": "این کد انبار قبلاً استفاده شده است",
+        "LOCATION_CODE_TAKEN": "این کد قفسه در این انبار قبلاً استفاده شده است",
+        "WAREHOUSE_HAS_INVENTORY": "امکان حذف انبار با موجودی فعال وجود ندارد",
+        "LOCATION_HAS_INVENTORY": "امکان حذف قفسه با موجودی فعال وجود ندارد",
+        "VARIANT_NOT_FOUND": "تنوع محصول یافت نشد",
+        "SKU_ALREADY_EXISTS": "این SKU قبلاً استفاده شده است",
+        "INSUFFICIENT_STOCK": "موجودی کافی نیست",
+        "INVALID_MOVEMENT": "عملیات انبار نامعتبر است",
+        "NOT_FOUND": "موردی یافت نشد",
+        "FORBIDDEN": "شما دسترسی ندارید",
+        "VALIDATION_ERROR": "اطلاعات وارد شده صحیح نیست",
+        "CONFLICT": "تداخل در داده‌ها",
+        "RATE_LIMITED": "تعداد درخواست‌ها زیاد است. کمی صبر کنید",
+        "INTERNAL_ERROR": "خطای داخلی سرور. لطفاً دوباره تلاش کنید",
+        "UNKNOWN": "خطای ناشناخته",
+        "CATEGORY_SLUG_TAKEN": "این نامک دسته‌بندی قبلاً استفاده شده است.",
+        "CATEGORY_HAS_DEPENDENCIES": "این دسته‌بندی دارای موارد وابسته است و امکان حذف آن وجود ندارد.",
+        "CATEGORY_NOT_FOUND": "دسته‌بندی یافت نشد.",
+        "UNIT_NOT_FOUND": "واحد اندازه‌گیری یافت نشد.",
+        "DUPLICATE_SKU": "این کد کالا (SKU) قبلاً استفاده شده است.",
+        "BARCODE_ALREADY_EXIST": "این بارکد قبلاً ثبت شده است.",
+        "PRODUCT_SLUG_TAKEN": "این نامک محصول قبلاً استفاده شده است.",
+        "PRODUCT_HAS_DEPENDENCIES": "این محصول دارای موارد وابسته است و امکان حذف آن وجود ندارد.",
+        "PRODUCT_NOT_FOUND": "محصول یافت نشد.",
+        "VARIANT_HAS_DEPENDENCIES": "این گونه از محصول دارای موارد وابسته است و امکان حذف آن وجود ندارد."
+    },
+    "auth": {
+        "loginTitle": "ورود به کوشینو",
+        "loginSubtitle": "برای ادامه، ایمیل و رمز عبور خود را وارد کنید",
+        "registerTitle": "ساخت حساب جدید",
+        "registerSubtitle": "اطلاعات زیر را کامل کنید تا حسابتان ساخته شود",
+        "email": "ایمیل",
+        "password": "رمز عبور",
+        "confirmPassword": "تکرار رمز عبور",
+        "fullName": "نام و نام خانوادگی (اختیاری)",
+        "forgotPassword": "فراموش کرده‌اید؟",
+        "login": "ورود",
+        "loggingIn": "در حال ورود...",
+        "register": "ثبت‌نام",
+        "registering": "در حال ایجاد حساب...",
+        "noAccount": "حساب ندارید؟",
+        "haveAccount": "قبلاً ثبت‌نام کرده‌اید؟",
+        "registerLink": "ثبت‌نام کنید",
+        "loginLink": "وارد شوید",
+        "orContinueWith": "یا ادامه با",
+        "forgotTitle": "بازیابی رمز عبور",
+        "forgotSubtitle": "ایمیل خود را وارد کنید تا لینک بازیابی برایتان ارسال شود",
+        "sendResetLink": "ارسال لینک بازیابی",
+        "sending": "در حال ارسال...",
+        "checkEmail": "ایمیل خود را بررسی کنید",
+        "verifyEmailTitle": "تأیید ایمیل",
+        "verifyEmailSent": "ایمیل تأیید ارسال شد. صندوق ورودی خود را بررسی کنید.",
+        "verifyEmailSuccess": "ایمیل شما با موفقیت تأیید شد.",
+        "verifyEmailFailed": "لینک تأیید نامعتبر یا منقضی شده است.",
+        "resetPasswordTitle": "تعیین رمز عبور جدید",
+        "newPassword": "رمز عبور جدید",
+        "resetPassword": "تعیین رمز",
+        "resettingPassword": "در حال به‌روزرسانی...",
+        "passwordResetSuccess": "رمز عبور با موفقیت تغییر کرد. اکنون می‌توانید وارد شوید.",
+        "heroTitle": "انبار خود را هوشمند مدیریت کنید",
+        "heroDescription": "کوشینو یک سیستم مدیریت انبار ابری برای کسب‌وکارهای در حال رشد است؛ سریع، امن و مقیاس‌پذیر.",
+        "feature1": "مدیریت چند انبار و قفسه",
+        "feature2": "محصولات با تنوع (Variant)",
+        "feature3": "گزارش لحظه‌ای موجودی و ارزش",
+        "feature4": "چند کاربر با نقش‌های مختلف",
+        "forgotSentHint": "اگر این ایمیل در سیستم ما ثبت شده باشد، لینک بازیابی برایتان ارسال می‌شود",
+        "newPasswordHint": "یک رمز عبور قوی انتخاب کنید",
+        "verifyingEmail": "در حال تأیید ایمیل...",
+        "verifyEmailFailedTitle": "تأیید ایمیل ناموفق",
+        "redirectingToLogin": "در حال انتقال به صفحه ورود..."
+    },
+    "validation": {
+        "email": "ایمیل معتبر وارد کنید",
+        "required": "این فیلد الزامی است",
+        "minLength": "حداقل {min} کاراکتر وارد کنید",
+        "passwordMin": "حداقل ۸ کاراکتر",
+        "passwordUpper": "شامل حرف بزرگ",
+        "passwordLower": "شامل حرف کوچک",
+        "passwordDigit": "شامل رقم",
+        "passwordMatch": "رمز عبور و تکرار آن یکسان نیست"
+    },
+    "dashboard": {
+        "title": "داشبورد",
+        "greeting": "سلام {name}",
+        "tenantsCount": "تعداد سازمان‌ها",
+        "stats": {
+            "products": "محصولات",
+            "variants": "تنوع‌ها",
+            "warehouses": "انبارها",
+            "categories": "دسته‌بندی‌ها",
+            "stockQuantity": "موجودی کل",
+            "inventoryValue": "ارزش موجودی",
+            "lowStock": "موجودی کم",
+            "outOfStock": "ناموجود"
+        },
+        "recentMovements": "آخرین حرکات",
+        "noData": "داده‌ای برای نمایش وجود ندارد"
+    },
+    "nav": {
+        "dashboard": "داشبورد",
+        "products": "محصولات",
+        "inventory": "موجودی",
+        "warehouses": "انبارها",
+        "categories": "دسته‌بندی‌ها",
+        "units": "واحدها",
+        "reports": "گزارش‌ها",
+        "settings": "تنظیمات",
+        "movements": "تاریخچه حرکات"
+    },
+    "onboarding": {
+        "title": "ساخت سازمان",
+        "subtitle": "برای شروع، اولین سازمان خود را بسازید",
+        "name": "نام سازمان",
+        "slug": "شناسه (اختیاری)",
+        "slugHint": "فقط حروف کوچک انگلیسی، عدد و خط تیره",
+        "create": "ساخت سازمان",
+        "creating": "در حال ساخت..."
+    },
+    "tenantSwitcher": {
+        "label": "سازمان فعلی",
+        "switch": "تغییر سازمان",
+        "createNew": "ساخت سازمان جدید",
+        "noTenant": "هنوز به سازمانی متصل نیستید"
+    },
+    "warehouses": {
+        "title": "انبارها",
+        "description": "مدیریت انبارها و قفسه‌ها",
+        "createButton": "انبار جدید",
+        "searchPlaceholder": "جستجو (نام یا کد)...",
+        "notFound": "انبار یافت نشد",
+        "empty": {
+            "title": "هنوز انباری ندارید",
+            "description": "اولین انبار خود را ایجاد کنید تا محصولات را در آن نگهداری کنید"
+        },
+        "columns": {
+            "code": "کد",
+            "name": "نام",
+            "address": "آدرس",
+            "status": "وضعیت",
+            "actions": ""
+        },
+        "status": {
+            "active": "فعال",
+            "inactive": "غیرفعال"
+        },
+        "form": {
+            "createTitle": "انبار جدید",
+            "editTitle": "ویرایش انبار",
+            "createDescription": "اطلاعات انبار جدید را وارد کنید",
+            "editDescription": "اطلاعات انبار را ویرایش کنید",
+            "code": "کد انبار",
+            "codeHint": "کد قابل تغییر نیست و یکتاست",
+            "codePlaceholder": "WH-001",
+            "name": "نام انبار",
+            "namePlaceholder": "انبار مرکزی",
+            "address": "آدرس (اختیاری)",
+            "addressPlaceholder": "تهران...",
+            "cancel": "لغو",
+            "save": "ذخیره تغییرات",
+            "create": "ایجاد انبار",
+            "saving": "در حال ذخیره..."
+        },
+        "confirmDelete": {
+            "title": "حذف انبار",
+            "description": "آیا از حذف «{name}» مطمئن هستید؟ این عمل قابل بازگشت نیست.",
+            "confirm": "حذف"
+        },
+        "toast": {
+            "created": "انبار ایجاد شد",
+            "updated": "انبار ویرایش شد",
+            "deleted": "انبار حذف شد"
+        },
+        "validation": {
+            "codeRequired": "کد الزامی است",
+            "codeFormat": "فقط حروف، عدد، _ و -",
+            "nameMin": "حداقل ۲ کاراکتر"
+        },
+        "detail": {
+            "backToList": "بازگشت به لیست",
+            "info": "اطلاعات انبار",
+            "locationsTitle": "قفسه‌ها",
+            "locationsDescription": "قفسه‌های این انبار را مدیریت کنید",
+            "addLocation": "قفسه جدید",
+            "noLocations": "هنوز قفسه‌ای ندارد",
+            "noLocationsDescription": "اولین قفسه‌ی این انبار را ایجاد کنید",
+            "locationCode": "کد قفسه",
+            "locationName": "نام قفسه",
+            "locationStatus": "وضعیت",
+            "locationActions": ""
+        },
+        "locationForm": {
+            "createTitle": "قفسه جدید",
+            "editTitle": "ویرایش قفسه",
+            "code": "کد قفسه",
+            "codePlaceholder": "A-01",
+            "name": "نام قفسه (اختیاری)",
+            "namePlaceholder": "طبقه اول",
+            "cancel": "لغو",
+            "save": "ذخیره",
+            "create": "ایجاد قفسه",
+            "saving": "در حال ذخیره..."
+        },
+        "confirmDeleteLocation": {
+            "title": "حذف قفسه",
+            "description": "آیا از حذف «{code}» مطمئن هستید؟",
+            "confirm": "حذف"
+        },
+        "toastLocation": {
+            "created": "قفسه ایجاد شد",
+            "updated": "قفسه ویرایش شد",
+            "deleted": "قفسه حذف شد",
+            "restored": "قفسه‌ی حذف‌شده احیا شد"
+        }
+    },
+    "categories": {
+        "title": "دسته‌بندی‌ها",
+        "description": "مدیریت درخت دسته‌بندی محصولات",
+        "createButton": "دسته جدید",
+        "searchPlaceholder": "جستجو...",
+        "empty": {
+            "title": "هنوز دسته‌بندی‌ای ندارید",
+            "description": "اولین دسته‌بندی خود را بسازید تا محصولات را سازمان‌دهی کنید"
+        },
+        "columns": {
+            "name": "نام",
+            "slug": "شناسه",
+            "parent": "والد",
+            "products": "محصولات",
+            "actions": ""
+        },
+        "rootLabel": "— (ریشه)",
+        "form": {
+            "createTitle": "دسته‌بندی جدید",
+            "editTitle": "ویرایش دسته‌بندی",
+            "createDescription": "اطلاعات دسته‌بندی جدید را وارد کنید",
+            "editDescription": "اطلاعات دسته‌بندی را ویرایش کنید",
+            "name": "نام",
+            "namePlaceholder": "مثلاً: لوازم الکترونیک",
+            "slug": "شناسه (slug)",
+            "slugPlaceholder": "electronics",
+            "slugHint": "فقط حروف کوچک انگلیسی، عدد و خط تیره",
+            "parent": "دسته والد (اختیاری)",
+            "parentPlaceholder": "— (ریشه)",
+            "cancel": "لغو",
+            "save": "ذخیره تغییرات",
+            "create": "ایجاد",
+            "saving": "در حال ذخیره..."
+        },
+        "confirmDelete": {
+            "title": "حذف دسته‌بندی",
+            "description": "آیا از حذف «{name}» مطمئن هستید؟",
+            "confirm": "حذف",
+            "cancel": "لغو"
+        },
+        "toast": {
+            "created": "دسته‌بندی ایجاد شد",
+            "updated": "دسته‌بندی ویرایش شد",
+            "deleted": "دسته‌بندی حذف شد",
+            "cannotDeleteHasDeps": "این دسته زیرمجموعه یا محصول دارد و قابل حذف نیست"
+        },
+        "validation": {
+            "nameMin": "حداقل ۲ کاراکتر",
+            "slugFormat": "فقط حروف کوچک، عدد و خط تیره",
+            "slugRequired": "شناسه الزامی است"
+        }
+    },
+    "units": {
+        "title": "واحدها",
+        "description": "مدیریت واحدهای اندازه‌گیری",
+        "createButton": "واحد جدید",
+        "empty": {
+            "title": "هنوز واحدی ندارید",
+            "description": "واحدهای پایه مثل کیلوگرم، لیتر، عدد را اضافه کنید"
+        },
+        "columns": {
+            "name": "نام",
+            "symbol": "نماد",
+            "actions": ""
+        },
+        "form": {
+            "createTitle": "واحد جدید",
+            "editTitle": "ویرایش واحد",
+            "createDescription": "اطلاعات واحد جدید را وارد کنید",
+            "editDescription": "اطلاعات واحد را ویرایش کنید",
+            "name": "نام واحد",
+            "namePlaceholder": "کیلوگرم",
+            "symbol": "نماد",
+            "symbolPlaceholder": "kg",
+            "symbolHint": "کوتاه و یکتا (مثلاً kg, L, pcs)",
+            "cancel": "لغو",
+            "save": "ذخیره تغییرات",
+            "create": "ایجاد",
+            "saving": "در حال ذخیره..."
+        },
+        "confirmDelete": {
+            "title": "حذف واحد",
+            "description": "آیا از حذف «{name}» مطمئن هستید؟",
+            "confirm": "حذف",
+            "cancel": "لغو"
+        },
+        "toast": {
+            "created": "واحد ایجاد شد",
+            "updated": "واحد ویرایش شد",
+            "deleted": "واحد حذف شد",
+            "cannotDeleteHasDeps": "این واحد توسط محصولات استفاده می‌شود"
+        },
+        "validation": {
+            "nameMin": "حداقل ۲ کاراکتر",
+            "symbolRequired": "نماد الزامی است",
+            "symbolFormat": "فقط حروف، عدد، نقطه، _ و -"
+        }
+    },
+    "products": {
+        "title": "محصولات",
+        "description": "مدیریت محصولات و تنوع‌ها",
+        "createButton": "محصول جدید",
+        "searchPlaceholder": "جستجو در نام، برند یا SKU...",
+        "allCategories": "همه دسته‌ها",
+        "allStatuses": "همه",
+        "activeOnly": "فقط فعال",
+        "inactiveOnly": "فقط غیرفعال",
+        "empty": {
+            "title": "هنوز محصولی ندارید",
+            "description": "اولین محصول خود را ایجاد کنید"
+        },
+        "columns": {
+            "image": "",
+            "name": "نام",
+            "category": "دسته",
+            "brand": "برند",
+            "variants": "تنوع‌ها",
+            "status": "وضعیت",
+            "actions": ""
+        },
+        "status": {
+            "active": "فعال",
+            "inactive": "غیرفعال"
+        },
+        "variantsCount": "{count} تنوع",
+        "form": {
+            "createTitle": "محصول جدید",
+            "editTitle": "ویرایش محصول",
+            "createDescription": "اطلاعات پایه‌ی محصول را وارد کنید. پس از ایجاد، می‌توانید تنوع‌ها و تصاویر را اضافه کنید.",
+            "editDescription": "اطلاعات محصول را ویرایش کنید",
+            "name": "نام محصول",
+            "namePlaceholder": "مثلاً: تی‌شرت نخی",
+            "slug": "شناسه (slug)",
+            "slugPlaceholder": "cotton-tshirt",
+            "slugHint": "فقط حروف کوچک انگلیسی، عدد و خط تیره",
+            "brand": "برند (اختیاری)",
+            "brandPlaceholder": "Acme",
+            "description": "توضیحات (اختیاری)",
+            "descriptionPlaceholder": "توضیحات محصول...",
+            "category": "دسته‌بندی",
+            "categoryPlaceholder": "— (بدون دسته)",
+            "unit": "واحد",
+            "unitPlaceholder": "— (بدون واحد)",
+            "isActive": "فعال",
+            "cancel": "لغو",
+            "save": "ذخیره تغییرات",
+            "create": "ایجاد محصول",
+            "saving": "در حال ذخیره..."
+        },
+        "confirmDelete": {
+            "title": "حذف محصول",
+            "description": "آیا از حذف «{name}» مطمئن هستید؟ این عمل قابل بازگشت نیست.",
+            "confirm": "حذف"
+        },
+        "toast": {
+            "created": "محصول ایجاد شد",
+            "updated": "محصول ویرایش شد",
+            "deleted": "محصول حذف شد",
+            "cannotDeleteHasDeps": "این محصول دارای موجودی یا تاریخچه است. آن را غیرفعال کنید."
+        },
+        "validation": {
+            "nameMin": "حداقل ۲ کاراکتر",
+            "slugRequired": "شناسه الزامی است",
+            "slugFormat": "فقط حروف کوچک، عدد و خط تیره"
+        }
+    },
+    "productDetail": {
+        "backToList": "بازگشت به محصولات",
+        "info": "اطلاعات محصول",
+        "brand": "برند",
+        "category": "دسته",
+        "unit": "واحد",
+        "status": "وضعیت",
+        "description": "توضیحات",
+        "variantsTitle": "تنوع‌ها (Variants)",
+        "variantsDescription": "هر تنوع یک SKU یکتا دارد و موجودی جداگانه نگه می‌دارد",
+        "addVariant": "تنوع جدید",
+        "noVariants": "هنوز تنوعی ندارد",
+        "noVariantsDescription": "اولین تنوع (مثل رنگ/سایز) را اضافه کنید",
+        "imagesTitle": "تصاویر",
+        "imagesDescription": "تصاویر محصول را مدیریت کنید",
+        "addImage": "افزودن تصویر",
+        "noImages": "هنوز تصویری ندارد",
+        "noImagesDescription": "اولین تصویر محصول را اضافه کنید",
+        "variantColumns": {
+            "sku": "SKU",
+            "name": "نام",
+            "barcode": "بارکد",
+            "costPrice": "قیمت خرید",
+            "salePrice": "قیمت فروش",
+            "status": "وضعیت",
+            "actions": ""
+        },
+        "confirmDeleteVariant": {
+            "title": "حذف تنوع",
+            "description": "آیا از حذف «{sku}» مطمئن هستید؟",
+            "confirm": "حذف"
+        },
+        "confirmDeleteImage": {
+            "title": "حذف تصویر",
+            "description": "آیا از حذف این تصویر مطمئن هستید؟",
+            "confirm": "حذف"
+        },
+        "toast": {
+            "variantCreated": "تنوع ایجاد شد",
+            "variantUpdated": "تنوع ویرایش شد",
+            "variantDeleted": "تنوع حذف شد",
+            "imageAdded": "تصویر اضافه شد",
+            "imageRemoved": "تصویر حذف شد",
+            "cannotDeleteVariantHasDeps": "این تنوع دارای موجودی یا تاریخچه است. آن را غیرفعال کنید."
+        }
+    },
+    "variantForm": {
+        "createTitle": "تنوع جدید",
+        "editTitle": "ویرایش تنوع",
+        "createDescription": "SKU، بارکد، قیمت و ویژگی‌های تنوع را وارد کنید",
+        "editDescription": "اطلاعات تنوع را ویرایش کنید",
+        "sku": "SKU",
+        "skuPlaceholder": "TS-RED-M",
+        "skuHint": "یکتا در کل سازمان",
+        "barcode": "بارکد (اختیاری)",
+        "barcodePlaceholder": "1234567890",
+        "name": "نام تنوع (اختیاری)",
+        "namePlaceholder": "قرمز / M",
+        "costPrice": "قیمت خرید (اختیاری)",
+        "salePrice": "قیمت فروش (اختیاری)",
+        "attributes": "ویژگی‌ها",
+        "attributesHint": "کلید-مقدار (مثلاً color = red، size = M)",
+        "attributeKey": "کلید",
+        "attributeValue": "مقدار",
+        "addAttribute": "افزودن ویژگی",
+        "isActive": "فعال",
+        "cancel": "لغو",
+        "save": "ذخیره تغییرات",
+        "create": "ایجاد تنوع",
+        "saving": "در حال ذخیره..."
+    },
+    "imageForm": {
+        "title": "افزودن تصویر",
+        "description": "آدرس تصویر را وارد کنید (فعلاً فقط URL پشتیبانی می‌شود)",
+        "url": "آدرس تصویر",
+        "urlPlaceholder": "https://example.com/image.jpg",
+        "alt": "متن جایگزین (اختیاری)",
+        "altPlaceholder": "توضیح کوتاه تصویر",
+        "position": "ترتیب (اختیاری)",
+        "cancel": "لغو",
+        "add": "افزودن",
+        "adding": "در حال افزودن..."
+    },
+    "inventory": {
+        "title": "موجودی",
+        "description": "نمایش و مدیریت موجودی در انبارها",
+        "stockIn": "ورود کالا",
+        "stockOut": "خروج کالا",
+        "transfer": "انتقال",
+        "searchPlaceholder": "جستجو در نام محصول، SKU یا بارکد...",
+        "allWarehouses": "همه انبارها",
+        "lowStockOnly": "فقط موجودی کم",
+        "empty": {
+            "title": "هنوز موجودی‌ای ثبت نشده",
+            "description": "با ثبت اولین ورود کالا شروع کنید"
+        },
+        "columns": {
+            "product": "محصول",
+            "warehouse": "انبار",
+            "quantity": "موجودی",
+            "reserved": "رزرو",
+            "available": "قابل استفاده",
+            "limits": "حداقل / حداکثر",
+            "actions": ""
+        },
+        "noLocation": "— (بدون قفسه)",
+        "lowStockBadge": "کم",
+        "setLimits": "تنظیم حدود",
+        "toast": {
+            "stockInSuccess": "ورود کالا با موفقیت ثبت شد",
+            "stockOutSuccess": "خروج کالا با موفقیت ثبت شد",
+            "transferSuccess": "انتقال با موفقیت انجام شد",
+            "limitsUpdated": "حدود موجودی ذخیره شد",
+            "requiredVariant": "انتخاب تنوع الزامی است",
+            "requiredWarehouse": "انتخاب انبار الزامی است",
+            "validQuantity": "مقدار باید عدد صحیح مثبت باشد",
+            "requiredFromWarehouse": "انتخاب انبار مبدا الزامی است",
+            "requiredToWarehouse": "انتخاب انبار مقصد الزامی است",
+            "requiredDiffWarehouse": "مبدأ و مقصد باید متفاوت باشند"
+        }
+    },
+    "stockMovement": {
+        "inTitle": "ورود کالا",
+        "outTitle": "خروج کالا",
+        "inDescription": "مقدار ورودی و علت آن را مشخص کنید",
+        "outDescription": "مقدار خروجی و علت آن را مشخص کنید",
+        "product": "محصول",
+        "productPlaceholder": "— انتخاب محصول —",
+        "variant": "تنوع",
+        "variantPlaceholder": "— انتخاب تنوع —",
+        "warehouse": "انبار",
+        "warehousePlaceholder": "— انتخاب انبار —",
+        "location": "قفسه (اختیاری)",
+        "locationPlaceholder": "— بدون قفسه —",
+        "quantity": "مقدار",
+        "reason": "علت",
+        "note": "یادداشت (اختیاری)",
+        "notePlaceholder": "توضیح کوتاه...",
+        "cancel": "لغو",
+        "submitIn": "ثبت ورود",
+        "submitOut": "ثبت خروج",
+        "submitting": "در حال ثبت..."
+    },
+    "transfer": {
+        "title": "انتقال بین انبارها",
+        "description": "کالا را از یک انبار/قفسه به انبار/قفسه‌ی دیگر منتقل کنید",
+        "fromSection": "از",
+        "toSection": "به",
+        "warehouse": "انبار",
+        "location": "قفسه",
+        "noLocation": "— بدون قفسه —",
+        "cancel": "لغو",
+        "submit": "انتقال",
+        "submitting": "در حال انتقال..."
+    },
+    "setLimits": {
+        "title": "تنظیم حدود موجودی",
+        "description": "هنگام رسیدن به حداقل، هشدار نمایش داده می‌شود",
+        "minStock": "حداقل موجودی",
+        "maxStock": "حداکثر موجودی (اختیاری)",
+        "cancel": "لغو",
+        "save": "ذخیره",
+        "saving": "در حال ذخیره...",
+        "toast": {
+            "minStock": "حداقل باید عدد صحیح مثبت باشد",
+            "maxStock": "حداکثر باید عدد صحیح بزرگ‌تر یا مساوی حداقل باشد"
+        }
+    },
+    "movements": {
+        "title": "تاریخچه حرکات",
+        "description": "تمام ورودها، خروج‌ها و انتقال‌های انبار",
+        "empty": {
+            "title": "هیچ حرکتی ثبت نشده",
+            "description": "به‌محض ثبت اولین عملیات، اینجا نمایش داده می‌شود"
+        },
+        "filters": {
+            "allTypes": "همه انواع",
+            "allReasons": "همه علل",
+            "allWarehouses": "همه انبارها",
+            "fromDate": "از تاریخ",
+            "toDate": "تا تاریخ"
+        },
+        "columns": {
+            "date": "تاریخ",
+            "type": "نوع",
+            "product": "محصول",
+            "warehouse": "انبار",
+            "quantity": "مقدار",
+            "reason": "علت",
+            "user": "کاربر",
+            "note": "یادداشت"
+        },
+        "types": {
+            "IN": "ورود",
+            "OUT": "خروج",
+            "TRANSFER": "انتقال",
+            "ADJUSTMENT": "تعدیل"
+        },
+        "reasons": {
+            "PURCHASE": "خرید",
+            "SALE": "فروش",
+            "RETURN": "مرجوعی",
+            "DAMAGE": "آسیب",
+            "LOSS": "مفقودی",
+            "FOUND": "پیدا شده",
+            "RECOUNT": "بازشماری",
+            "TRANSFER": "انتقال",
+            "MANUAL": "دستی"
+        }
+    },
+    "reports": {
+        "title": "گزارش‌ها",
+        "description": "تحلیل موجودی، ارزش و جریان کالا",
+        "tabs": {
+            "overview": "نمای کلی",
+            "value": "ارزش موجودی",
+            "trends": "روند حرکات",
+            "lowStock": "موجودی کم"
+        },
+        "stats": {
+            "inventoryValue": "ارزش موجودی",
+            "totalQuantity": "موجودی کل",
+            "products": "محصولات",
+            "variants": "تنوع‌ها",
+            "warehouses": "انبارها",
+            "categories": "دسته‌بندی‌ها",
+            "lowStock": "موجودی کم",
+            "outOfStock": "ناموجود",
+            "itemsCount": "{count} قلم"
+        },
+        "charts": {
+            "valueByWarehouse": "ارزش موجودی به تفکیک انبار",
+            "valueByCategory": "ارزش موجودی به تفکیک دسته",
+            "movementTrend": "روند ورود و خروج",
+            "noWarehouses": "هنوز انباری وجود ندارد",
+            "noCategories": "هنوز دسته‌بندی وجود ندارد",
+            "noMovements": "در این بازه حرکتی ثبت نشده",
+            "legend": {
+                "in": "ورود",
+                "out": "خروج",
+                "transfer": "انتقال"
+            }
+        },
+        "trend": {
+            "groupByDay": "روزانه",
+            "groupByWeek": "هفتگی",
+            "last7Days": "۷ روز اخیر",
+            "last30Days": "۳۰ روز اخیر",
+            "last90Days": "۹۰ روز اخیر"
+        },
+        "lowStock": {
+            "title": "اقلام با موجودی کم",
+            "description": "اقلامی که به حداقل موجودی رسیده یا کمتر شده‌اند",
+            "empty": "همه‌چیز خوب است! هیچ قلمی زیر حداقل موجودی نیست",
+            "columns": {
+                "product": "محصول",
+                "warehouse": "انبار",
+                "quantity": "موجودی",
+                "minStock": "حداقل",
+                "deficit": "کمبود"
+            }
+        },
+        "recentMovements": {
+            "title": "آخرین حرکات",
+            "empty": "هنوز حرکتی ثبت نشده",
+            "viewAll": "مشاهده همه",
+            "columns": {
+                "date": "تاریخ",
+                "product": "محصول",
+                "warehouse": "انبار",
+                "quantity": "مقدار",
+                "type": "نوع"
+            }
+        }
+    },
+    "settings": {
+        "title": "تنظیمات",
+        "description": "مدیریت حساب، سازمان و اعضا",
+        "tabs": {
+            "profile": "پروفایل",
+            "organization": "سازمان",
+            "members": "اعضا",
+            "invitations": "دعوت‌ها"
+        },
+        "profile": {
+            "title": "اطلاعات شخصی",
+            "description": "نام و اطلاعات تماس خود را مدیریت کنید",
+            "email": "ایمیل",
+            "emailHint": "ایمیل قابل تغییر نیست",
+            "fullName": "نام و نام خانوادگی",
+            "avatarUrl": "آدرس تصویر پروفایل (اختیاری)",
+            "save": "ذخیره تغییرات",
+            "saving": "در حال ذخیره...",
+            "updated": "پروفایل به‌روزرسانی شد",
+            "logoutSection": {
+                "title": "خروج از حساب",
+                "description": "پس از خروج، باید دوباره وارد شوید",
+                "button": "خروج از حساب",
+                "confirmTitle": "خروج از حساب",
+                "confirmDescription": "آیا از خروج مطمئن هستید؟",
+                "confirm": "خروج"
+            }
+        },
+        "organization": {
+            "title": "اطلاعات سازمان",
+            "description": "جزئیات سازمان فعال",
+            "name": "نام سازمان",
+            "slug": "شناسه (slug)",
+            "status": "وضعیت",
+            "role": "نقش شما",
+            "createdAt": "تاریخ ساخت",
+            "statuses": {
+                "ACTIVE": "فعال",
+                "TRIAL": "آزمایشی",
+                "SUSPENDED": "تعلیق‌شده",
+                "CANCELED": "لغو‌شده"
+            }
+        },
+        "members": {
+            "title": "اعضای سازمان",
+            "description": "اعضا و نقش‌های آن‌ها را مدیریت کنید",
+            "inviteButton": "دعوت عضو",
+            "empty": "هنوز عضوی دعوت نشده",
+            "columns": {
+                "name": "نام",
+                "email": "ایمیل",
+                "role": "نقش",
+                "joinedAt": "تاریخ عضویت",
+                "actions": ""
+            },
+            "roles": {
+                "OWNER": "مالک",
+                "ADMIN": "مدیر",
+                "MANAGER": "سرپرست",
+                "OPERATOR": "اپراتور",
+                "VIEWER": "بازدیدکننده"
+            },
+            "changeRole": "تغییر نقش",
+            "remove": "حذف",
+            "you": "شما",
+            "confirmRemove": {
+                "title": "حذف عضو",
+                "description": "آیا از حذف «{name}» از سازمان مطمئن هستید؟",
+                "confirm": "حذف"
+            },
+            "toast": {
+                "roleUpdated": "نقش عضو تغییر کرد",
+                "memberRemoved": "عضو حذف شد",
+                "cannotModifySelf": "نمی‌توانید نقش یا عضویت خودتان را تغییر دهید"
+            }
+        },
+        "invite": {
+            "title": "دعوت عضو جدید",
+            "description": "ایمیل و نقش عضو جدید را وارد کنید",
+            "email": "ایمیل",
+            "role": "نقش",
+            "cancel": "لغو",
+            "submit": "ارسال دعوت",
+            "sending": "در حال ارسال...",
+            "sent": "دعوت برای {email} ارسال شد"
+        },
+        "invitations": {
+            "title": "دعوت‌های در انتظار",
+            "description": "دعوت‌هایی که هنوز پذیرفته نشده‌اند",
+            "empty": "هیچ دعوت در انتظاری وجود ندارد",
+            "columns": {
+                "email": "ایمیل",
+                "role": "نقش",
+                "expiresAt": "انقضا",
+                "actions": ""
+            },
+            "revoke": "لغو دعوت",
+            "confirmRevoke": {
+                "title": "لغو دعوت",
+                "description": "دعوت ارسال‌شده به «{email}» لغو شود؟",
+                "confirm": "لغو"
+            },
+            "toast": {
+                "revoked": "دعوت لغو شد"
+            }
+        }
+    },
+    "acceptInvitation": {
+        "title": "پذیرش دعوت",
+        "description": "شما به سازمان «{name}» دعوت شده‌اید",
+        "accept": "پذیرش و ورود",
+        "accepting": "در حال پذیرش...",
+        "decline": "رد کردن",
+        "success": "با موفقیت به سازمان پیوستید",
+        "invalid": "لینک دعوت نامعتبر یا منقضی شده است"
+    }
+}

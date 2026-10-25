@@ -1,0 +1,22 @@
+info:
+  name: verifyEmail
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{whBaseUrl}}/auth/verify-email"
+  body:
+    type: json
+    data: |-
+      {
+        "token": "a476c64172278f74284734cdf1a4adead24b71b872c2fd5a7d45a0b4bdff0db1"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

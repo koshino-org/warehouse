@@ -1,0 +1,22 @@
+info:
+  name: switchToTenants
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{whBaseUrl}}/tenants/switch"
+  body:
+    type: json
+    data: |-
+      {
+        "tenantId": "cmvcs4kef0000rsjlmquukry4"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

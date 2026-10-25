@@ -1,0 +1,27 @@
+info:
+  name: inventoryTransfer
+  type: http
+  seq: 28
+
+http:
+  method: POST
+  url: "{{whBaseUrl}}/inventory/transfer"
+  body:
+    type: form-urlencoded
+    data:
+      - name: variantId
+        value: ""
+      - name: fromWarehouseId
+        value: ""
+      - name: toWarehouseId
+        value: ""
+      - name: quantity
+        value: ""
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
