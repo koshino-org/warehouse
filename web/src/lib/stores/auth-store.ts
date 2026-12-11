@@ -2,7 +2,7 @@
 import { create } from 'zustand';
 import type { UserDto, TenantSummary } from '@/types/auth';
 
-const ACTIVE_TENANT_KEY = 'kosino.activeTenantId';
+const ACTIVE_TENANT_KEY = 'koshino.activeTenantId';
 
 interface AuthState {
     user: UserDto | null;

@@ -152,7 +152,7 @@ api/src/
 ### ١. Clone والإعداد
 
 ```bash
-git clone https://github.com/koshino-ir/warehouse.git
+git clone https://github.com/koshino-org/warehouse.git
 cd warehouse
 
 cp .env.example .env
@@ -359,7 +359,7 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 
 ```bash
 # على VPS Ubuntu 22.04 مع Docker:
-git clone https://github.com/koshino-ir/warehouse.git /opt/warehouse
+git clone https://github.com/koshino-org/warehouse.git /opt/warehouse
 cd /opt/warehouse
 
 # ١. الإعداد

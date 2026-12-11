@@ -78,7 +78,7 @@ export class InviteUserUseCase {
 
         await this.mailer.send({
             to: dto.email,
-            subject: `You're invited to ${tenant.name} on Kosino`,
+            subject: `You're invited to ${tenant.name} on koshino`,
             html: renderInvitationEmail({
                 tenantName: tenant.name,
                 role: dto.role,

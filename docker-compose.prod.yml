@@ -2,7 +2,7 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: kosino_pg
+    container_name: koshino_pg
     restart: always
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -24,7 +24,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: kosino_redis
+    container_name: koshino_redis
     restart: always
     command: >
       redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru --requirepass ${REDIS_PASSWORD}
@@ -45,7 +45,7 @@ services:
     build:
       context: ./api
       dockerfile: Dockerfile
-    container_name: kosino_api
+    container_name: koshino_api
     restart: always
     depends_on:
       postgres:
@@ -69,9 +69,9 @@ services:
       context: ./web
       dockerfile: Dockerfile
       args:
-        NEXT_PUBLIC_API_URL: https://kosino.example.com/api/v1
-        NEXT_PUBLIC_APP_URL: https://kosino.example.com
-    container_name: kosino_web
+        NEXT_PUBLIC_API_URL: https://koshino.example.com/api/v1
+        NEXT_PUBLIC_APP_URL: https://koshino.example.com
+    container_name: koshino_web
     restart: always
     depends_on:
       - api
@@ -87,7 +87,7 @@ services:
 
   nginx:
     image: nginx:1.27-alpine
-    container_name: kosino_nginx
+    container_name: koshino_nginx
     restart: always
     depends_on:
       - api
@@ -109,7 +109,7 @@ services:
   # Certbot — runs periodically to renew SSL
   certbot:
     image: certbot/certbot:latest
-    container_name: kosino_certbot
+    container_name: koshino_certbot
     restart: unless-stopped
     volumes:
       - ./deploy/certbot/conf:/etc/letsencrypt

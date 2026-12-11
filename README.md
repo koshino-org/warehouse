@@ -177,7 +177,7 @@ Every module follows **Ports & Adapters**: domain defines interfaces (`*Port`), 
 ### 1. Clone & configure
 
 ```bash
-git clone https://github.com/koshino-ir/warehouse.git
+git clone https://github.com/koshino-org/warehouse.git
 cd warehouse
 
 cp .env.example .env
@@ -392,7 +392,7 @@ Full guide in [`deploy/README.md`](./deploy/README.md). TL;DR:
 
 ```bash
 # On a fresh Ubuntu 22.04 VPS with Docker installed:
-git clone https://github.com/koshino-ir/warehouse.git /opt/warehouse
+git clone https://github.com/koshino-org/warehouse.git /opt/warehouse
 cd /opt/warehouse
 
 # 1. Configure

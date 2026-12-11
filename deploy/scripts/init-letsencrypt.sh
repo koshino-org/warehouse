@@ -2,7 +2,7 @@
 # اجرا فقط بار اول — دریافت گواهی SSL اولیه
 set -euo pipefail
 
-DOMAIN="kosino.example.com"
+DOMAIN="koshino.example.com"
 EMAIL="admin@example.com"
 STAGING=0   # بعد از تست موفق روی staging، 0 کنید
 
