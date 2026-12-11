@@ -1,3 +1,4 @@
+<p align="center"><img src="/web/public/screenshots/warehouse-inventory-saas-koshino11.webp" width="400" alt="سیستم مدیریت انبار ابری Warehouse – ساخته‌شده توسط Koshino"></p>
 <div align="center" dir="rtl">
 
 # 📦 انبار | Warehouse Inventory
@@ -399,7 +400,19 @@ Nginx مسئول SSL termination، rate limiting، و کش assets است. Certbo
 - **Result Pattern** — بدون throw در لایه‌ی application
 - **DI صریح** — `@Inject(TOKEN)` روی هر پارامتر constructor (الزام ESM)
 
----
+
+## 📸 تصاویر
+
+<p align="center">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino11.webp" width="250" alt="سیستم مدیریت انبار ابری Warehouse – ساخته‌شده توسط Koshino">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino12.webp" width="250" alt="سیستم مدیریت انبار ابری Warehouse – ساخته‌شده توسط Koshino">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino13.webp" width="250" alt="سیستم مدیریت انبار ابری Warehouse – ساخته‌شده توسط Koshino">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino14.webp" width="250" alt="سیستم مدیریت انبار ابری Warehouse – ساخته‌شده توسط Koshino">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino15.webp" width="250" alt="سیستم مدیریت انبار ابری Warehouse – ساخته‌شده توسط Koshino">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino16.webp" width="250" alt="سیستم مدیریت انبار ابری Warehouse – ساخته‌شده توسط Koshino">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino17.webp" width="250" alt="سیستم مدیریت انبار ابری Warehouse – ساخته‌شده توسط Koshino">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino18.webp" width="250" alt="سیستم مدیریت انبار ابری Warehouse – ساخته‌شده توسط Koshino">
+</p>
 
 ## 📄 مجوز
 

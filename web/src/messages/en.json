@@ -1,6 +1,6 @@
 {
     "common": {
-        "appName": "Kosino",
+        "appName": "Warehouse",
         "loading": "Loading...",
         "save": "Save",
         "cancel": "Cancel",
@@ -68,7 +68,7 @@
         "VARIANT_HAS_DEPENDENCIES": "This product variant has dependent records and cannot be deleted."
     },
     "auth": {
-        "loginTitle": "Sign in to Kosino",
+        "loginTitle": "Sign in to Warehouse",
         "loginSubtitle": "Enter your email and password to continue",
         "registerTitle": "Create a new account",
         "registerSubtitle": "Fill in the form below to create your account",
@@ -101,7 +101,7 @@
         "resettingPassword": "Updating...",
         "passwordResetSuccess": "Password changed successfully. You can now sign in.",
         "heroTitle": "Manage your inventory smartly",
-        "heroDescription": "Kosino is a cloud inventory management system for growing businesses — fast, secure, and scalable.",
+        "heroDescription": "Warehouse is a cloud inventory management system for growing businesses — fast, secure, and scalable.",
         "feature1": "Multiple warehouses and shelves",
         "feature2": "Products with variants",
         "feature3": "Real-time inventory and value reports",

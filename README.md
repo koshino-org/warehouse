@@ -1,3 +1,4 @@
+<p align="center"><img src="/web/public/screenshots/warehouse-inventory-saas-koshino.webp" width="400" alt="Warehouse cloud inventory management SaaS – built by Koshino"></p>
 <div align="center">
 
 # 📦 warehouse Inventory
@@ -432,7 +433,20 @@ We welcome contributions! Please:
 - **Result pattern** — no thrown exceptions in application layer
 - **Explicit DI** — `@Inject(TOKEN)` on every constructor parameter (ESM requirement)
 
----
+
+## 📸 Screenshots
+
+<p align="center">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino.webp" width="250" alt="Warehouse cloud inventory management SaaS – built by Koshino">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino1.webp" width="250" alt="Warehouse cloud inventory management SaaS – built by Koshino">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino2.webp" width="250" alt="Warehouse cloud inventory management SaaS – built by Koshino">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino3.webp" width="250" alt="Warehouse cloud inventory management SaaS – built by Koshino">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino4.webp" width="250" alt="Warehouse cloud inventory management SaaS – built by Koshino">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino5.webp" width="250" alt="Warehouse cloud inventory management SaaS – built by Koshino">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino6.webp" width="250" alt="Warehouse cloud inventory management SaaS – built by Koshino">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino7.webp" width="250" alt="Warehouse cloud inventory management SaaS – built by Koshino">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino8.webp" width="250" alt="Warehouse cloud inventory management SaaS – built by Koshino">
+</p>
 
 ## 📄 License
 

@@ -1,3 +1,4 @@
+<p align="center"><img src="/web/public/screenshots/warehouse-inventory-saas-koshino21.webp" width="400" alt="نظام إدارة المخزون السحابي Warehouse – من تطوير Koshino"></p>
 <div align="center" dir="rtl">
 
 # 📦 warehouse | Koshino Inventory
@@ -399,7 +400,21 @@ Nginx مسؤول عن SSL termination، rate limiting، وتخزين الأصو�
 - **Result Pattern** — بدون throw في طبقة التطبيق
 - **DI صريح** — `@Inject(TOKEN)` على كل معامل constructor (متطلب ESM)
 
----
+
+## 📸 صور
+
+<p align="center">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino21.webp" width="250" alt="نظام إدارة المخزون السحابي Warehouse – من تطوير Koshino">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino22.webp" width="250" alt="نظام إدارة المخزون السحابي Warehouse – من تطوير Koshino">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino23.webp" width="250" alt="نظام إدارة المخزون السحابي Warehouse – من تطوير Koshino">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino24.webp" width="250" alt="نظام إدارة المخزون السحابي Warehouse – من تطوير Koshino">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino25.webp" width="250" alt="نظام إدارة المخزون السحابي Warehouse – من تطوير Koshino">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino26.webp" width="250" alt="نظام إدارة المخزون السحابي Warehouse – من تطوير Koshino">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino27.webp" width="250" alt="نظام إدارة المخزون السحابي Warehouse – من تطوير Koshino">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino28.webp" width="250" alt="نظام إدارة المخزون السحابي Warehouse – من تطوير Koshino">
+    <img src="/web/public/screenshots/warehouse-inventory-saas-koshino29.webp" width="250" alt="نظام إدارة المخزون السحابي Warehouse – من تطوير Koshino">
+</p>
+
 
 ## 📄 الترخيص
 
